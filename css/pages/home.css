@@ -1,6 +1,12 @@
 
+/* General Page Styles */
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
+    overflow-x: hidden;
     background-color: #0b0e14;
     color: #f1f5f9;
     font-family: 'Plus Jakarta Sans', sans-serif;
@@ -12,6 +18,10 @@ a {
 
 img {
     max-width: 100%;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 /* ================================
@@ -30,11 +40,6 @@ img {
     border: 1px solid #293449;
     border-radius: 20px;
     background:
-        radial-gradient(
-            circle at 85% 50%,
-            rgb(245 197 24 / 10%),
-            transparent 35%
-        ),
         linear-gradient(120deg, #151c2b, #0b0e14);
 }
 
@@ -45,9 +50,9 @@ img {
 .featured__label {
     display: inline-block;
     padding: 8px 14px;
-    border: 1px solid rgb(245 197 24 / 30%);
+    border: 1px solid #756019;
     border-radius: 30px;
-    background: rgb(245 197 24 / 10%);
+    background: #29230e;
     color: #f5c518;
     font-size: 0.75rem;
     font-weight: 800;
@@ -58,7 +63,7 @@ img {
     margin: 22px 0;
     color: #f1f5f9;
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-size: 4rem;
     font-weight: 800;
     line-height: 1.1;
 }
@@ -87,13 +92,10 @@ img {
     color: #080a0f;
     font-weight: 800;
     text-decoration: none;
-    transition: background 0.2s ease,
-                transform 0.2s ease;
 }
 
 .featured__button:hover {
     background: #eab308;
-    transform: translateY(-3px);
 }
 
 .featured__poster {
@@ -105,17 +107,11 @@ img {
     width: 270px;
     max-width: 100%;
     height: auto;
-    border: 3px solid rgb(255 255 255 / 10%);
     border-radius: 14px;
     box-shadow: 0 20px 50px rgb(0 0 0 / 45%);
-    transition: transform 0.3s ease;
 }
 
-.featured__poster img:hover {
-    transform: scale(1.04);
-}
-
-/* Responsive featured movie */
+/* Responsive Featured Movie */
 @media (max-width: 700px) {
     .featured {
         flex-direction: column-reverse;
@@ -134,78 +130,10 @@ img {
     }
 }
 
-.featured__content {
-    max-width: 600px;
-}
+/* ================================
+   POPULAR MOVIES SECTION
+================================ */
 
-.featured__label {
-    color: #facc15;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.featured__title {
-    margin: 18px 0;
-    color: #f1f5f9;
-    font-family: 'Outfit', sans-serif;
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-}
-
-.featured__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    color: #cbd5e1;
-    font-size: 0.9rem;
-}
-
-.featured__description {
-    margin: 24px 0;
-    color: #94a3b8;
-    line-height: 1.8;
-}
-
-.featured__button {
-    display: inline-block;
-    padding: 13px 24px;
-    border-radius: 6px;
-    background: #facc15;
-    color: #080a0f;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background 0.2s ease;
-}
-
-.featured__button:hover {
-    background: #eab308;
-}
-
-.featured__poster img {
-    display: block;
-    width: 260px;
-    max-width: 100%;
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 15px 40px rgb(0 0 0 / 35%);
-}
-
-@media (max-width: 700px) {
-    .featured {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-        padding: 45px 6%;
-    }
-
-    .featured__poster {
-        align-self: center;
-    }
-
-    .featured__poster img {
-        width: 210px;
-    }
-}
-/* Popular Movies Section */
 .popular {
     padding: 50px 6%;
     background: #0b0e14;
@@ -231,23 +159,27 @@ img {
     color: #94a3b8;
 }
 
-.movie-grid {
+/* Popular Movies Carousel */
+.popular .movie-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: 250px;
     gap: 22px;
+    overflow-x: auto;
+    padding: 10px;
 }
 
-@media (max-width: 900px) {
-    .movie-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Smaller Screens */
+@media (max-width: 600px) {
+    .popular .movie-grid {
+        grid-auto-columns: 220px;
+        gap: 16px;
     }
 }
 
-@media (max-width: 500px) {
-    .movie-grid {
-        grid-template-columns: 1fr;
-    }
-}
+/* ================================
+   MORE MOVIES SECTION
+================================ */
 
 .more-movies {
     padding: 50px 6%;
@@ -255,7 +187,9 @@ img {
 }
 
 .more-movies .movie-grid {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 240px));
+    gap: 22px;
 }
 
 @media (max-width: 550px) {
@@ -263,7 +197,11 @@ img {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
-/* Movie Genres */
+
+/* ================================
+   MOVIE GENRES
+================================ */
+
 .genres {
     padding: 50px 6%;
     background: #0b0e14;
@@ -282,7 +220,6 @@ img {
     color: #cbd5e1;
     background: #111827;
     text-decoration: none;
-    transition: all 0.2s ease;
 }
 
 .genres__list a:hover {
@@ -290,13 +227,17 @@ img {
     background: #facc15;
     border-color: #facc15;
 }
-/* Watchlist Call to Action */
+
+/* ================================
+   WATCHLIST CALL TO ACTION
+================================ */
+
 .watchlist-cta {
     margin: 50px 6%;
     padding: 45px 30px;
     border: 1px solid #293449;
     border-radius: 14px;
-    background: linear-gradient(120deg, #151c2b, #0b0e14);
+    background: #151c2b;
     text-align: center;
 }
 
@@ -332,33 +273,6 @@ img {
 .watchlist-cta a:hover {
     background: #eab308;
 }
-/* Responsive page layout */
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    overflow-x: hidden;
-}
-
-@media (max-width: 600px) {
-    .section-heading h2 {
-        font-size: 1.5rem;
-    }
-
-    .section-heading p {
-        font-size: 0.9rem;
-    }
-
-    .watchlist-cta {
-        margin: 35px 4%;
-        padding: 35px 20px;
-    }
-}
 
 /* ================================
    DISCOVER HERO SECTION
@@ -371,13 +285,7 @@ body {
     justify-content: center;
     padding: 80px 6%;
     text-align: center;
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            rgb(245 197 24 / 12%),
-            transparent 65%
-        ),
-        linear-gradient(180deg, #111827, #0b0e14);
+    background: linear-gradient(180deg, #111827, #0b0e14);
 }
 
 .discover-hero__content {
@@ -398,7 +306,7 @@ body {
     margin: 0 0 20px;
     color: #f1f5f9;
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(2.3rem, 5vw, 4rem);
+    font-size: 3rem;
     font-weight: 800;
     line-height: 1.15;
 }
@@ -420,7 +328,6 @@ body {
     border: 1px solid #293449;
     border-radius: 12px;
     background: #111827;
-    box-shadow: 0 15px 40px rgb(0 0 0 / 25%);
 }
 
 .discover-hero__search input {
@@ -428,7 +335,6 @@ body {
     min-width: 0;
     padding: 14px 16px;
     border: none;
-    outline: none;
     background: transparent;
     color: #f1f5f9;
     font: inherit;
@@ -436,12 +342,6 @@ body {
 
 .discover-hero__search input::placeholder {
     color: #64748b;
-}
-
-.discover-hero__search input:focus-visible {
-    outline: 2px solid #f5c518;
-    outline-offset: 2px;
-    border-radius: 5px;
 }
 
 .discover-hero__search button {
@@ -452,20 +352,21 @@ body {
     color: #080a0f;
     font-weight: 800;
     cursor: pointer;
-    transition: background 0.2s ease,
-                transform 0.2s ease;
 }
 
 .discover-hero__search button:hover {
     background: #eab308;
-    transform: translateY(-2px);
 }
 
-/* Mobile responsiveness */
-@media (max-width: 500px) {
+/* Responsive Discover Hero */
+@media (max-width: 600px) {
     .discover-hero {
         min-height: 360px;
         padding: 60px 5%;
+    }
+
+    .discover-hero h1 {
+        font-size: 2.2rem;
     }
 
     .discover-hero__search {
@@ -476,85 +377,22 @@ body {
         width: 100%;
     }
 }
+
 /* ================================
-   POPULAR MOVIES CAROUSEL
+   RESPONSIVE PAGE LAYOUT
 ================================ */
 
-.popular .movie-grid {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(220px, 24vw, 270px);
-    grid-template-columns: unset;
-    gap: 22px;
-    overflow-x: auto;
-    padding: 8px 4px 22px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-}
-
-.popular .movie-grid::-webkit-scrollbar {
-    display: none;
-}
-
-.popular .movie-card {
-    scroll-snap-align: start;
-}
-
-/* Smaller screens */
 @media (max-width: 600px) {
-    .popular .movie-grid {
-        grid-auto-columns: 230px;
-        gap: 16px;
-    }
-}
-/* ================================
-   GENRES SECTION
-================================ */
-
-.genres {
-    margin: 70px 6%;
-}
-
-.genres h2 {
-    margin-bottom: 25px;
-    color: #f1f5f9;
-    font-family: 'Outfit', sans-serif;
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
-}
-
-.genres a {
-    display: inline-block;
-    margin: 0 10px 12px 0;
-    padding: 12px 22px;
-    border: 1px solid #293449;
-    border-radius: 30px;
-    background: #111827;
-    color: #cbd5e1;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.2s ease,
-                background 0.2s ease,
-                border-color 0.2s ease,
-                transform 0.2s ease;
-}
-
-.genres a:hover {
-    border-color: #f5c518;
-    background: rgb(245 197 24 / 10%);
-    color: #f5c518;
-    transform: translateY(-3px);
-}
-
-/* Mobile spacing */
-@media (max-width: 600px) {
-    .genres {
-        margin: 50px 4%;
+    .section-heading h2 {
+        font-size: 1.5rem;
     }
 
-    .genres a {
-        margin-right: 6px;
-        padding: 10px 16px;
-        font-size: 0.85rem;
+    .section-heading p {
+        font-size: 0.9rem;
+    }
+
+    .watchlist-cta {
+        margin: 35px 4%;
+        padding: 35px 20px;
     }
 }
