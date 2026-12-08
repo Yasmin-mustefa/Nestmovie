@@ -188,7 +188,7 @@ html {
 
 .more-movies .movie-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 240px));
+    grid-template-columns: repeat(2, minmax(0, 200px));
     gap: 22px;
 }
 
@@ -395,4 +395,82 @@ html {
         margin: 35px 4%;
         padding: 35px 20px;
     }
+}
+/* Top Rated Movies */
+.top-rated {
+    padding: 50px 5%;
+    margin-bottom: 20px;
+}
+
+.top-rated .section-heading {
+    margin-bottom: 25px;
+}
+
+.top-rated .section-heading h2 {
+    color: #f1f5f9;
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #f5c518;
+padding-bottom: 10px;
+display: inline-block;
+}
+
+.top-rated .section-heading p {
+    color: #94a3b8;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.top-rated .movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 200px);
+    gap: 22px;
+}
+
+.top-rated .movie-card {
+    width: 200px;
+}
+
+.top-rated .movie-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.top-rated .movie-card {
+    background-color: #151a23;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.top-rated .movie-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.top-rated .movie-card h3 {
+    color: #f1f5f9;
+    margin: 12px 0 6px;
+}
+
+.top-rated .movie-card p {
+    color: #f5c518;
+}
+
+@media (max-width: 600px) {
+    .top-rated .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }@media (max-width: 600px) {
+    .top-rated .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+}
+.top-rated .movie-card {
+    transition: transform 0.3s ease;
+}
+
+.top-rated .movie-card:hover {
+    transform: translateY(-5px);
 }
