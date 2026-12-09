@@ -6,7 +6,7 @@
   <title>Search & Discover — Nestmovie</title>
   <meta name="description" content="Search and filter movies by title, genre, rating, release year, and language on Nestmovie.">
 
-  <!-- Google Fonts (Cinematic typography matching demo) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
 </head>
 <body class="search-page">
 
-  <!-- Main Navigation (Matches Shared Architecture Layout) -->
+  <!-- Main Navigation  -->
   <header class="site-header">
     <nav class="navbar" aria-label="Main navigation">
       <a href="../index.html" class="navbar__logo">
@@ -66,7 +66,6 @@
 
       <!-- 1. Search Bar -->
       <div class="search-form__bar">
-        <div class="search-input-wrapper">
           <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <path d="m21 21-4.3-4.3"></path>
@@ -80,10 +79,6 @@
             placeholder="Search by movie title, actor, director, or keyword..."
             autocomplete="off"
           >
-          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search input" hidden>
-            Clear
-          </button>
-        </div>
       </div>
 
       <!-- 2. Filter Controls (Advanced Discovery Filter Panel) -->
@@ -118,7 +113,7 @@
 
         <div class="filter-panel__grid">
 
-          <!-- Genre Filter (Exact 13 Genres from data-contract.md) -->
+          <!-- Genre Filter -->
           <div class="filter-group">
             <label for="genre-select" class="filter-group__label">
               <svg class="filter-group__label-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -151,7 +146,7 @@
             </select>
           </div>
 
-          <!-- Rating Filter (data-contract.md scale 0 to 10) -->
+          <!-- Rating Filter 0-10-->
           <div class="filter-group">
             <label for="rating-select" class="filter-group__label">
               <svg class="filter-group__label-icon filter-group__label-icon--star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -181,11 +176,10 @@
               <span>Release Year</span>
             </label>
             <input
-              type="number"
+              type="date"
               id="year-input"
               name="year"
               class="filter-group__input"
-              placeholder="e.g. 2024"
               min="1900"
               max="2026"
             >
@@ -245,7 +239,6 @@
 
     </form>
 
-    <!-- 4. Three Mandatory State Views (Person 3 Deliverable) -->
     
     <!-- Loading State -->
     <div id="search-loading" class="state state--loading" hidden aria-live="polite">
@@ -297,8 +290,6 @@
       <p>&copy; 2026 Nestmovie. All rights reserved.</p>
     </div>
   </footer>
-
-  <!-- Single Entry ES6 Module Script (architecture.md Rule 4) -->
   <script type="module" src="../js/pages/search.js"></script>
 </body>
 </html>
