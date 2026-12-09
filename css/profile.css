@@ -124,3 +124,68 @@ footer {
     background-color: #1c1c1c;
     color: white;
 }
+
+/* Favorite Genres Styling */
+
+.favorite-genres label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px;
+    padding: 10px 15px;
+    background-color: #f1f1f1;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.favorite-genres label:hover {
+    background-color: #ffe0e0;
+    border-color: #e50914;
+}
+
+.favorite-genres input[type="checkbox"] {
+    accent-color: #e50914;
+    cursor: pointer;
+}
+
+.favorite-genres button {
+    display: block;
+    margin-top: 20px;
+}
+
+/* Dark Mode Styling */
+
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode header,
+body.dark-mode footer {
+    background-color: #000000;
+}
+
+body.dark-mode .profile-container section {
+    background-color: #252525;
+    color: #ffffff;
+}
+
+body.dark-mode .profile-container h1,
+body.dark-mode .profile-container h2 {
+    color: #ffffff;
+}
+
+body.dark-mode .favorite-genres label {
+    background-color: #333333;
+    border-color: #555555;
+    color: #ffffff;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #333333;
+    color: #ffffff;
+    border-color: #666666;
+}

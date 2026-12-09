@@ -37,6 +37,7 @@
 
             <img src="../images/default-profile.png"
                  alt="Default profile picture"
+                 id="profile-preview"
                  width="120"
                  height="120">
 
@@ -45,7 +46,7 @@
                 <input type="file"
                        id="profile-image"
                        name="profile-image"
-                       accept="image/*">
+                       accept="image/png, image/jpeg, image/jpg">
             </div>
         </section>
 
@@ -134,41 +135,67 @@
                     Animation
                 </label>
 
+                <label>
+                    <input type="checkbox" name="genres" value="documentary">
+                    Documentary
+                </label>
+
+                <label>
+                    <input type="checkbox" name="genres" value="adventure">
+                    Adventure
+                </label>
+
+                <label>
+                    <input type="checkbox" name="genres" value="fantasy">
+                    Fantasy
+                </label>
+
+                <label>
+                    <input type="checkbox" name="genres" value="mystery">
+                    Mystery
+                </label>
+
                 <button type="submit">Save Favorite Genres</button>
 
             </form>
         </section>
 
         <!-- User Preferences -->
-        <section class="user-preferences">
-            <h2>User Preferences</h2>
+        
+<!-- User Preferences -->
+<section class="user-preferences">
+    <h2>User Preferences</h2>
+    <p>Customize your NestMovie experience.</p>
 
-            <form action="#" method="post">
+    <form action="#" method="post">
 
-                <div>
-                    <label for="language">Preferred Language:</label>
-                    <select id="language" name="language">
-                        <option value="">Select Language</option>
-                        <option value="english">English</option>
-                        <option value="amharic">Amharic</option>
-                    </select>
-                </div>
+        <div>
+            <label for="language">Preferred Language:</label>
+            <select id="language" name="language" required>
+                <option value="">Select Language</option>
+                <option value="english">English</option>
+                <option value="amharic">Amharic</option>
+                <option value="arabic">Arabic</option>
+                <option value="french">French</option>
+            </select>
+        </div>
 
-                <div>
-                    <label for="theme">Display Theme:</label>
-                    <select id="theme" name="theme">
-                        <option value="light">Light Mode</option>
-                        <option value="dark">Dark Mode</option>
-                    </select>
-                </div>
+        <div>
+            <label for="theme">Display Theme:</label>
+            <select id="theme" name="theme" required>
+                <option value="light">Light Mode</option>
+                <option value="dark">Dark Mode</option>
+            </select>
+        </div>
 
-                <button type="submit">Save Preferences</button>
+        <button type="submit">Save Preferences</button>
 
-            </form>
-        </section>
+    </form>
+</section>
 
     </main>
 
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 NestMovie. Find your next watch.</p>
     </footer>
