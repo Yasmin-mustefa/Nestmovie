@@ -1,121 +1,118 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Create your Nestmovie account.">
-  <title>Create Account — Nestmovie</title>
-  <link rel="stylesheet" href="../css/auth.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your NestMovie account.">
+    <title>Register - NestMovie</title>
+    <link rel="stylesheet" href="../css/auth.css">
 </head>
+
 <body>
- <header>
-    <nav aria-label="Main navigation">
-      <a href="../index.html">Nestmovie</a>
-      <ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="search.html">Search</a></li>
-        <li><a href="watchlist.html">My Watchlist</a></li>
-      </ul>
-    </nav>
-  </header>
-<main>
-    <section aria-labelledby="register-heading">
 
-      <h1 id="register-heading">Create your account</h1>
-      <p>Join Nestmovie to keep track of the movies you love.</p>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="../index.html">NestMovie</a>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="watchlist.html">My Watchlist</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
 
-      <form action="#" method="post">
+    <main>
+        <section aria-labelledby="register-heading">
 
-        <div>
-          <label for="name">Full Name</label>
-          <input type="text" id="name" name="name"
-            placeholder="Enter your full name"
-            autocomplete="name" required>
-        </div>
+            <h1 id="register-heading">Create Your Account</h1>
+            <p>Join NestMovie and discover your next favorite movie.</p>
 
-        <div>
-          <label for="username">Username</label>
-          <input type="text" id="username" name="username"
-            placeholder="Choose a username"
-            autocomplete="username" required>
-        </div>
+            <form action="#" method="post">
 
-        <div>
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email"
-            placeholder="Enter your email"
-            autocomplete="email" required>
-        </div>
+                <div>
+                    <label for="fullname">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Enter your full name"
+                        minlength="3"
+                        required>
+                </div>
 
-        <div>
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password"
-            placeholder="Create a password"
-            minlength="8"
-            autocomplete="new-password" required>
-        </div>
+                <div>
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        minlength="3"
+                        required>
+                </div>
 
-        <div>
-          <label for="confirm-password">Confirm Password</label>
-          <input type="password" id="confirm-password"
-            name="confirm-password"
-            placeholder="Confirm your password"
-            minlength="8"
-            autocomplete="new-password" required>
-        </div>
+                <div>
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+                </div>
 
-        <fieldset>
-          <legend>Choose your favorite genres</legend>
+                <div>
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+                </div>
 
-          <label>
-            <input type="checkbox" name="genres" value="action">
-            Action
-          </label>
+                <div>
+                    <label for="confirm-password">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm-password"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+                </div>
 
-          <label>
-            <input type="checkbox" name="genres" value="comedy">
-            Comedy
-          </label>
+                <fieldset>
+                    <legend>Favorite Movie Genres</legend>
 
-          <label>
-            <input type="checkbox" name="genres" value="drama">
-            Drama
-          </label>
+                    <label><input type="checkbox" name="genres" value="action"> Action</label>
+                    <label><input type="checkbox" name="genres" value="comedy"> Comedy</label>
+                    <label><input type="checkbox" name="genres" value="drama"> Drama</label>
+                    <label><input type="checkbox" name="genres" value="romance"> Romance</label>
+                    <label><input type="checkbox" name="genres" value="horror"> Horror</label>
+                    <label><input type="checkbox" name="genres" value="thriller"> Thriller</label>
+                </fieldset>
 
-          <label>
-            <input type="checkbox" name="genres" value="horror">
-            Horror
-          </label>
+                <button type="submit">Create Account</button>
 
-          <label>
-            <input type="checkbox" name="genres" value="romance">
-            Romance
-          </label>
+            </form>
 
-          <label>
-            <input type="checkbox" name="genres" value="thriller">
-            Thriller
-          </label>
-        </fieldset>
+            <p>Already have an account?
+                <a href="login.html">Login here</a>
+            </p>
 
-        <button type="submit">Create Account</button>
+        </section>
+    </main>
 
-      </form>
-
-      <p>Already have an account?
-        <a href="login.html">Log in</a>
-      </p>
-
-      <p>
-        <a href="discover.html">Continue browsing movies</a>
-      </p>
-
-    </section>
-  </main>
-
-  <footer>
-    <p>Nestmovie — find your next watch.</p>
-  </footer>
+    <footer>
+        <p>NestMovie - Find your next watch.</p>
+    </footer>
 
 </body>
 </html>
