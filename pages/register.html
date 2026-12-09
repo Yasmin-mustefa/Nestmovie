@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Create your Nestmovie account.">
   <title>Create Account — Nestmovie</title>
+  <link rel="stylesheet" href="../css/auth.css">
 </head>
 <body>
-  <header>
+ <header>
     <nav aria-label="Main navigation">
       <a href="../index.html">Nestmovie</a>
       <ul>
@@ -17,69 +18,104 @@
       </ul>
     </nav>
   </header>
-
-  <main>
+<main>
     <section aria-labelledby="register-heading">
+
       <h1 id="register-heading">Create your account</h1>
       <p>Join Nestmovie to keep track of the movies you love.</p>
 
       <form action="#" method="post">
+
         <div>
-          <label for="name">Name</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            autocomplete="name"
-            required
-          >
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name"
+            placeholder="Enter your full name"
+            autocomplete="name" required>
         </div>
 
         <div>
-          <label for="email">Email address</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            autocomplete="email"
-            required
-          >
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username"
+            placeholder="Choose a username"
+            autocomplete="username" required>
+        </div>
+
+        <div>
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email"
+            placeholder="Enter your email"
+            autocomplete="email" required>
         </div>
 
         <div>
           <label for="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            autocomplete="new-password"
+          <input type="password" id="password" name="password"
+            placeholder="Create a password"
             minlength="8"
-            required
-          >
+            autocomplete="new-password" required>
         </div>
 
         <div>
-          <label for="confirm-password">Confirm password</label>
-          <input
-            type="password"
-            id="confirm-password"
+          <label for="confirm-password">Confirm Password</label>
+          <input type="password" id="confirm-password"
             name="confirm-password"
-            autocomplete="new-password"
+            placeholder="Confirm your password"
             minlength="8"
-            required
-          >
+            autocomplete="new-password" required>
         </div>
 
-        <button type="submit">Create account</button>
+        <fieldset>
+          <legend>Choose your favorite genres</legend>
+
+          <label>
+            <input type="checkbox" name="genres" value="action">
+            Action
+          </label>
+
+          <label>
+            <input type="checkbox" name="genres" value="comedy">
+            Comedy
+          </label>
+
+          <label>
+            <input type="checkbox" name="genres" value="drama">
+            Drama
+          </label>
+
+          <label>
+            <input type="checkbox" name="genres" value="horror">
+            Horror
+          </label>
+
+          <label>
+            <input type="checkbox" name="genres" value="romance">
+            Romance
+          </label>
+
+          <label>
+            <input type="checkbox" name="genres" value="thriller">
+            Thriller
+          </label>
+        </fieldset>
+
+        <button type="submit">Create Account</button>
+
       </form>
 
-      <p>Already have an account? <a href="login.html">Log in</a></p>
-      <p><a href="discover.html">Continue browsing movies</a></p>
+      <p>Already have an account?
+        <a href="login.html">Log in</a>
+      </p>
+
+      <p>
+        <a href="discover.html">Continue browsing movies</a>
+      </p>
+
     </section>
   </main>
 
   <footer>
     <p>Nestmovie — find your next watch.</p>
   </footer>
+
 </body>
 </html>
