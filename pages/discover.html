@@ -16,24 +16,83 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
-    <link rel="stylesheet" href="../css/components/navbar.css">
+   <link rel="stylesheet" href="../css/components/navbar.css">
     <link rel="stylesheet" href="../css/components/movie-card.css">
     <link rel="stylesheet" href="../css/components/footer.css">
     <link rel="stylesheet" href="../css/pages/home.css">
+   
 </head>
 <body>
 
-    <header class="navbar">
+<body>
+<header class="site-navbar">
+
     <a href="discover.html" class="navbar__brand">
-        Nest<span>Movie</span>
+        <span class="navbar__badge">NEST</span>
+        <span class="navbar__brand-text">MOVIE</span>
     </a>
 
     <nav class="navbar__links" aria-label="Main navigation">
-        <a href="discover.html">Home</a>
-        <a href="search.html">Explore Movies</a>
-        <a href="watchlist.html">My Watchlist</a>
+
+        <a href="discover.html">New Movie</a>
+
+        <!-- Genre Dropdown -->
+        <div class="navbar__dropdown">
+            <button class="navbar__dropbtn" type="button">
+                Genre <span>⌄</span>
+            </button>
+
+            <div class="navbar__dropdown-menu">
+                <a href="search.html">Sci-Fi</a>
+                <a href="search.html">Action</a>
+                <a href="search.html">Adventure</a>
+                <a href="search.html">Drama</a>
+                <a href="search.html">Thriller</a>
+                <a href="search.html">Animation</a>
+                <a href="search.html">Comedy</a>
+                <a href="search.html" class="dropdown-all">All Genres →</a>
+            </div>
+        </div>
+
+        <!-- Country Dropdown -->
+        <div class="navbar__dropdown">
+            <button class="navbar__dropbtn" type="button">
+                Country <span>⌄</span>
+            </button>
+
+            <div class="navbar__dropdown-menu">
+                <a href="search.html">United States</a>
+                <a href="search.html">United Kingdom</a>
+                <a href="search.html">South Korea</a>
+                <a href="search.html">Japan</a>
+                <a href="search.html">France</a>
+            </div>
+        </div>
+
+        <a href="search.html">Movie</a>
+        <a href="search.html">TV Series</a>
+
+        <a href="search.html" class="navbar__search"
+           aria-label="Search movies">⌕</a>
+
     </nav>
+
+    <div class="navbar__actions">
+
+        <a href="watchlist.html" class="navbar__watchlist">
+            ♡ Watchlist
+        </a>
+
+        <div class="navbar__account">
+            <a href="login.html" class="navbar__login"
+               aria-current="page">Login</a>
+            <a href="register.html" class="navbar__register">Register</a>
+        </div>
+
+    </div>
+
 </header>
+
     <hr>
 
     <main>

@@ -5,29 +5,95 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Create your NestMovie account.">
+
     <title>Register - NestMovie</title>
+
+    <!-- Shared Navbar CSS -->
+    <link rel="stylesheet" href="../css/components/navbar.css">
+
+    <!-- Registration Page CSS -->
     <link rel="stylesheet" href="../css/auth.css">
 </head>
 
 <body>
 
-    <header>
-        <nav aria-label="Main navigation">
-            <a href="../index.html">NestMovie</a>
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="search.html">Search</a></li>
-                <li><a href="watchlist.html">My Watchlist</a></li>
-                <li><a href="login.html">Login</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- Shared NestMovie Navigation -->
+   <header class="site-navbar">
 
+    <a href="discover.html" class="navbar__brand">
+        <span class="navbar__badge">NEST</span>
+        <span class="navbar__brand-text">MOVIE</span>
+    </a>
+
+    <nav class="navbar__links" aria-label="Main navigation">
+
+        <a href="discover.html">New Movie</a>
+
+        <!-- Genre Dropdown -->
+        <div class="navbar__dropdown">
+            <button class="navbar__dropbtn" type="button">
+                Genre <span>⌄</span>
+            </button>
+
+            <div class="navbar__dropdown-menu">
+                <a href="search.html">Sci-Fi</a>
+                <a href="search.html">Action</a>
+                <a href="search.html">Adventure</a>
+                <a href="search.html">Drama</a>
+                <a href="search.html">Thriller</a>
+                <a href="search.html">Animation</a>
+                <a href="search.html">Comedy</a>
+                <a href="search.html" class="dropdown-all">All Genres →</a>
+            </div>
+        </div>
+
+        <!-- Country Dropdown -->
+        <div class="navbar__dropdown">
+            <button class="navbar__dropbtn" type="button">
+                Country <span>⌄</span>
+            </button>
+
+            <div class="navbar__dropdown-menu">
+                <a href="search.html">United States</a>
+                <a href="search.html">United Kingdom</a>
+                <a href="search.html">South Korea</a>
+                <a href="search.html">Japan</a>
+                <a href="search.html">France</a>
+            </div>
+        </div>
+
+        <a href="search.html">Movie</a>
+        <a href="search.html">TV Series</a>
+
+        <a href="search.html" class="navbar__search"
+           aria-label="Search movies">⌕</a>
+
+    </nav>
+
+    <div class="navbar__actions">
+
+        <a href="watchlist.html" class="navbar__watchlist">
+            ♡ Watchlist
+        </a>
+
+        <div class="navbar__account">
+            <a href="login.html" class="navbar__login"
+               aria-current="page">Login</a>
+            <a href="register.html" class="navbar__register">Register</a>
+        </div>
+
+    </div>
+
+</header>
+ <!-- Registration Content -->
     <main>
         <section aria-labelledby="register-heading">
 
             <h1 id="register-heading">Create Your Account</h1>
-            <p>Join NestMovie and discover your next favorite movie.</p>
+
+            <p>
+                Join NestMovie and discover your next favorite movie.
+            </p>
 
             <form action="#" method="post">
 
@@ -77,7 +143,9 @@
                 </div>
 
                 <div>
-                    <label for="confirm-password">Confirm Password</label>
+                    <label for="confirm-password">
+                        Confirm Password
+                    </label>
                     <input
                         type="password"
                         id="confirm-password"
@@ -91,19 +159,43 @@
                 <fieldset>
                     <legend>Favorite Movie Genres</legend>
 
-                    <label><input type="checkbox" name="genres" value="action"> Action</label>
-                    <label><input type="checkbox" name="genres" value="comedy"> Comedy</label>
-                    <label><input type="checkbox" name="genres" value="drama"> Drama</label>
-                    <label><input type="checkbox" name="genres" value="romance"> Romance</label>
-                    <label><input type="checkbox" name="genres" value="horror"> Horror</label>
-                    <label><input type="checkbox" name="genres" value="thriller"> Thriller</label>
+                    <label>
+                        <input type="checkbox" name="genres" value="action">
+                        Action
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="genres" value="comedy">
+                        Comedy
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="genres" value="drama">
+                        Drama
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="genres" value="romance">
+                        Romance
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="genres" value="horror">
+                        Horror
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="genres" value="thriller">
+                        Thriller
+                    </label>
                 </fieldset>
 
                 <button type="submit">Create Account</button>
 
             </form>
 
-            <p>Already have an account?
+            <p>
+                Already have an account?
                 <a href="login.html">Login here</a>
             </p>
 

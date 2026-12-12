@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../css/components/movie-card.css">
   <link rel="stylesheet" href="../css/components/filter-panel.css">
   <link rel="stylesheet" href="../css/components/states.css">
+  
 
   <style>
     :root {
@@ -323,15 +324,54 @@
 </head>
 <body>
   <header class="site-header">
-    <nav class="navbar" aria-label="Main navigation">
-      <a class="navbar__brand" href="../index.html">Nest<span>Movie</span></a>
-      <ul class="navbar__links">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="search.html">Search</a></li>
-        <li><a href="watchlist.html" aria-current="page">My Watchlist</a></li>
-        <li><a href="login.html">Login</a></li>
-      </ul>
-    </nav>
+ 
+<nav class="navbar__links" aria-label="Main navigation">
+
+    <a href="discover.html" class="active">New Movie</a>
+
+    <!-- Genre Dropdown -->
+    <div class="navbar__dropdown">
+        <button class="navbar__dropbtn" type="button">
+            Genre <span>⌄</span>
+        </button>
+
+        <div class="navbar__dropdown-menu">
+            <a href="search.html">Sci-Fi</a>
+            <a href="search.html">Action</a>
+            <a href="search.html">Adventure</a>
+            <a href="search.html">Drama</a>
+            <a href="search.html">Thriller</a>
+            <a href="search.html">Animation</a>
+            <a href="search.html">Comedy</a>
+            <a href="search.html" class="dropdown-all">
+                All Genres →
+            </a>
+        </div>
+    </div>
+
+    <!-- Country Dropdown -->
+    <div class="navbar__dropdown">
+        <button class="navbar__dropbtn" type="button">
+            Country <span>⌄</span>
+        </button>
+
+        <div class="navbar__dropdown-menu">
+            <a href="search.html">United States</a>
+            <a href="search.html">United Kingdom</a>
+            <a href="search.html">South Korea</a>
+            <a href="search.html">Japan</a>
+            <a href="search.html">France</a>
+        </div>
+    </div>
+
+    <a href="search.html">Movie</a>
+    <a href="search.html">TV Series</a>
+
+    <a href="search.html" class="navbar__search"
+       aria-label="Search movies">⌕</a>
+
+</nav>
+
   </header>
   <main class="watchlist-main">
     <header class="watchlist-header">

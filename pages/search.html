@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,12 +7,12 @@
   <title>Search & Discover — Nestmovie</title>
   <meta name="description" content="Search and filter movies by title, genre, rating, release year, and language on Nestmovie.">
 
-  <!-- Google Fonts (Cinematic typography matching demo) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <!-- Base Stylesheets (Shared / P1) -->
+  <!-- Base Stylesheets -->
   <link rel="stylesheet" href="../css/base/reset.css">
   <link rel="stylesheet" href="../css/base/variables.css">
   <link rel="stylesheet" href="../css/base/typography.css">
@@ -26,25 +27,79 @@
   <link rel="stylesheet" href="../css/components/filter-panel.css">
   <link rel="stylesheet" href="../css/components/states.css">
 
-  <!-- Page Stylesheet (Person 3) -->
+  <!-- Page Stylesheet -->
   <link rel="stylesheet" href="../css/pages/search.css">
 </head>
+
 <body class="search-page">
 
-  <!-- Main Navigation (Matches Shared Architecture Layout) -->
-  <header class="site-header">
-    <nav class="navbar" aria-label="Main navigation">
-      <a href="../index.html" class="navbar__logo">
-        <span class="navbar__logo-badge">NEST</span>
-        <span class="navbar__logo-text">MOVIE</span>
-      </a>
-      <ul class="navbar__links">
-        <li><a href="../index.html" class="navbar__link">Home</a></li>
-        <li><a href="search.html" class="navbar__link active" aria-current="page">Search</a></li>
-        <li><a href="watchlist.html" class="navbar__link">My Watchlist</a></li>
-        <li><a href="login.html" class="navbar__link">Login</a></li>
-      </ul>
+  <!-- Shared Main Navigation -->
+  <header class="site-navbar">
+
+    <a href="discover.html" class="navbar__brand">
+        <span class="navbar__badge">NEST</span>
+        <span class="navbar__brand-text">MOVIE</span>
+    </a>
+
+    <nav class="navbar__links" aria-label="Main navigation">
+
+        <a href="discover.html">New Movie</a>
+
+        <!-- Genre Dropdown -->
+        <div class="navbar__dropdown">
+            <button class="navbar__dropbtn" type="button">
+                Genre <span>⌄</span>
+            </button>
+
+            <div class="navbar__dropdown-menu">
+                <a href="search.html">Sci-Fi</a>
+                <a href="search.html">Action</a>
+                <a href="search.html">Adventure</a>
+                <a href="search.html">Drama</a>
+                <a href="search.html">Thriller</a>
+                <a href="search.html">Animation</a>
+                <a href="search.html">Comedy</a>
+                <a href="search.html" class="dropdown-all">All Genres →</a>
+            </div>
+        </div>
+
+        <!-- Country Dropdown -->
+        <div class="navbar__dropdown">
+            <button class="navbar__dropbtn" type="button">
+                Country <span>⌄</span>
+            </button>
+
+            <div class="navbar__dropdown-menu">
+                <a href="search.html">United States</a>
+                <a href="search.html">United Kingdom</a>
+                <a href="search.html">South Korea</a>
+                <a href="search.html">Japan</a>
+                <a href="search.html">France</a>
+            </div>
+        </div>
+
+        <a href="search.html">Movie</a>
+        <a href="search.html">TV Series</a>
+
+        <a href="search.html" class="navbar__search"
+           aria-label="Search movies">⌕</a>
+
     </nav>
+
+    <div class="navbar__actions">
+
+        <a href="watchlist.html" class="navbar__watchlist">
+            ♡ Watchlist
+        </a>
+
+        <div class="navbar__account">
+            <a href="login.html" class="navbar__login"
+               aria-current="page">Login</a>
+            <a href="register.html" class="navbar__register">Register</a>
+        </div>
+
+    </div>
+
   </header>
 
   <!-- Main Search & Filter Interface -->
@@ -64,13 +119,9 @@
     <!-- Search Form & Advanced Filter Panel -->
     <form id="search-form" class="search-form" role="search" novalidate>
 
-      <!-- 1. Search Bar -->
+      <!-- Search Bar -->
       <div class="search-form__bar">
         <div class="search-input-wrapper">
-          <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
           <label for="search-input" class="visually-hidden">Search by movie title</label>
           <input
             type="search"
@@ -86,51 +137,26 @@
         </div>
       </div>
 
-      <!-- 2. Filter Controls (Advanced Discovery Filter Panel) -->
+      <!-- Filter Controls -->
       <fieldset id="filter-panel" class="filter-panel">
         <legend class="visually-hidden">Discovery Filters</legend>
-        
+
         <div class="filter-panel__header">
           <div class="filter-panel__title-box">
-            <svg class="filter-panel__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="21" x2="14" y1="4" y2="4"></line>
-              <line x1="10" x2="3" y1="4" y2="4"></line>
-              <line x1="21" x2="12" y1="12" y2="12"></line>
-              <line x1="8" x2="3" y1="12" y2="12"></line>
-              <line x1="21" x2="16" y1="20" y2="20"></line>
-              <line x1="12" x2="3" y1="20" y2="20"></line>
-              <line x1="14" x2="14" y1="2" y2="6"></line>
-              <line x1="8" x2="8" y1="10" y2="14"></line>
-              <line x1="16" x2="16" y1="18" y2="22"></line>
-            </svg>
             <span>Discovery Filters</span>
             <span id="active-filter-badge" class="filter-panel__badge" hidden>0 active</span>
           </div>
 
           <button type="reset" id="filter-reset-btn" class="filter-panel__reset-btn">
-            <svg class="filter-panel__reset-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
-            </svg>
             <span>Reset Filters</span>
           </button>
         </div>
 
         <div class="filter-panel__grid">
 
-          <!-- Genre Filter (Exact 13 Genres from data-contract.md) -->
+          <!-- Genre Filter -->
           <div class="filter-group">
             <label for="genre-select" class="filter-group__label">
-              <svg class="filter-group__label-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
-                <path d="M7 3v18"></path>
-                <path d="M3 7.5h4"></path>
-                <path d="M3 12h18"></path>
-                <path d="M3 16.5h4"></path>
-                <path d="M17 3v18"></path>
-                <path d="M17 7.5h4"></path>
-                <path d="M17 16.5h4"></path>
-              </svg>
               <span>Genre</span>
             </label>
             <select id="genre-select" name="genre" class="filter-group__select">
@@ -151,12 +177,9 @@
             </select>
           </div>
 
-          <!-- Rating Filter (data-contract.md scale 0 to 10) -->
+          <!-- Rating Filter -->
           <div class="filter-group">
             <label for="rating-select" class="filter-group__label">
-              <svg class="filter-group__label-icon filter-group__label-icon--star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
               <span>Minimum Rating</span>
             </label>
             <select id="rating-select" name="rating" class="filter-group__select">
@@ -169,15 +192,9 @@
             </select>
           </div>
 
-          <!-- Release Year Filter (Release date contract: YYYY-MM-DD) -->
+          <!-- Release Year Filter -->
           <div class="filter-group">
             <label for="year-input" class="filter-group__label">
-              <svg class="filter-group__label-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M8 2v4"></path>
-                <path d="M16 2v4"></path>
-                <rect width="18" height="18" x="3" y="4" rx="2"></rect>
-                <path d="M3 10h18"></path>
-              </svg>
               <span>Release Year</span>
             </label>
             <input
@@ -191,14 +208,9 @@
             >
           </div>
 
-          <!-- Language Filter (Exact 7 Languages from data-contract.md) -->
+          <!-- Language Filter -->
           <div class="filter-group">
             <label for="language-select" class="filter-group__label">
-              <svg class="filter-group__label-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" x2="22" y1="12" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
               <span>Language</span>
             </label>
             <select id="language-select" name="language" class="filter-group__select">
@@ -213,15 +225,9 @@
             </select>
           </div>
 
-          <!-- Sort By (Exact sort values from architecture.md Section 5) -->
+          <!-- Sort By -->
           <div class="filter-group">
             <label for="sort-select" class="filter-group__label">
-              <svg class="filter-group__label-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m3 16 4 4 4-4"></path>
-                <path d="M7 20V4"></path>
-                <path d="m21 8-4-4-4 4"></path>
-                <path d="M17 4v16"></path>
-              </svg>
               <span>Sort By</span>
             </label>
             <select id="sort-select" name="sort" class="filter-group__select">
@@ -233,10 +239,9 @@
           </div>
 
         </div>
-
       </fieldset>
 
-      <!-- 3. Results Summary Bar -->
+      <!-- Results Summary -->
       <div class="search-toolbar">
         <div class="search-toolbar__count" aria-live="polite">
           Showing <strong id="result-count">0</strong> movies
@@ -245,8 +250,6 @@
 
     </form>
 
-    <!-- 4. Three Mandatory State Views (Person 3 Deliverable) -->
-    
     <!-- Loading State -->
     <div id="search-loading" class="state state--loading" hidden aria-live="polite">
       <div class="state__spinner" aria-hidden="true"></div>
@@ -255,16 +258,6 @@
 
     <!-- Empty State -->
     <div id="search-empty" class="state state--empty" hidden aria-live="polite">
-      <svg class="state__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
-        <path d="M7 3v18"></path>
-        <path d="M3 7.5h4"></path>
-        <path d="M3 12h18"></path>
-        <path d="M3 16.5h4"></path>
-        <path d="M17 3v18"></path>
-        <path d="M17 7.5h4"></path>
-        <path d="M17 16.5h4"></path>
-      </svg>
       <h3 class="state__title">No movies match your filters</h3>
       <p class="state__message">
         We couldn't find any titles with the selected criteria. Try adjusting your genre, rating threshold, or search keywords.
@@ -274,17 +267,12 @@
 
     <!-- Error State -->
     <div id="search-error" class="state state--error" hidden aria-live="assertive">
-      <svg class="state__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="12" x2="12" y1="8" y2="12"></line>
-        <line x1="12" x2="12.01" y1="16" y2="16"></line>
-      </svg>
       <h3 class="state__title">Unable to load movies</h3>
       <p class="state__message">There was an issue fetching the movie catalog. Please check your connection and try again.</p>
       <button type="button" id="retry-btn" class="state__btn">Try Again</button>
     </div>
 
-    <!-- 5. Dynamic Movie Results Grid (Empty Container for Person 4's movieCard.js) -->
+    <!-- Movie Results -->
     <section id="search-results" class="movie-grid" aria-label="Search results" aria-live="polite">
       <!-- Person 4's movieCard component will insert movie cards dynamically here -->
     </section>
@@ -298,7 +286,8 @@
     </div>
   </footer>
 
-  <!-- Single Entry ES6 Module Script (architecture.md Rule 4) -->
+  <!-- Search JavaScript -->
   <script type="module" src="../js/pages/search.js"></script>
+
 </body>
 </html>
