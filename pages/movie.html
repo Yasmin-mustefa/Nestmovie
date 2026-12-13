@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.    <meta name="description" content="Explore movie details, cast, ratings and official trailers on NestMovie.">
     <meta name="theme-color" content="#0b0e14">
     <title>Movie Details | NestMovie</title>
-
+ 
     <!-- Shared navigation styles -->
     <link rel="stylesheet" href="../css/components/navbar.css">
-    <!-- This page's styles -->
     <link rel="stylesheet" href="../css/pages/movie-details.css">
 
-    <!-- The page controller loads the selected movie and its YouTube trailer -->
+    <!-- Movie Details page controller -->
     <script src="../js/pages/movie-details.js" defer></script>
 </head>
 
@@ -31,6 +30,7 @@
                 <button class="navbar__dropbtn" type="button" aria-haspopup="true">
                     Genre <span aria-hidden="true">⌄</span>
                 </button>
+
                 <div class="navbar__dropdown-menu">
                     <a href="search.html?genre=Sci-Fi">Sci-Fi</a>
                     <a href="search.html?genre=Action">Action</a>
@@ -50,6 +50,7 @@
 
         <div class="navbar__actions">
             <a href="watchlist.html" class="navbar__watchlist">♡ Watchlist</a>
+
             <div class="navbar__account">
                 <a href="login.html" class="navbar__login">Login</a>
                 <a href="register.html" class="navbar__register">Register</a>
@@ -58,10 +59,10 @@
     </header>
 
     <main id="main-content">
-        <!-- The page script sets this section's background from the selected movie -->
+                           
         <section class="backdrop" id="movie-backdrop" aria-label="Movie backdrop">
             <div class="backdrop-shade"></div>
-            <a class="back-link" href="../index.html">← Back to discovery</a>
+            <a class="back-link" href="discover.html">← Back to discovery</a>
         </section>
 
         <div class="details-container">

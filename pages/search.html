@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search & Discover — Nestmovie</title>
+  <meta name="description" content="Search and filter movies by title, genre, rating, release year, and language on Nestmovie.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Base Stylesheets -->
+  <link rel="stylesheet" href="../css/base/reset.css">
+  <link rel="stylesheet" href="../css/base/variables.css">
+  <link rel="stylesheet" href="../css/base/typography.css">
+  <link rel="stylesheet" href="../css/base/layout.css">
+
+  <!-- Component Stylesheets -->
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/components/movie-card.css">
+  <link rel="stylesheet" href="../css/components/filter-panel.css">
+  <link rel="stylesheet" href="../css/components/states.css">
+
+  <!-- Page Stylesheet -->
+  <link rel="stylesheet" href="../css/pages/search.css">
+</head>
+
+<body class="search-page">
+
+  <!-- Shared Main Navigation -->
+  <header class="site-navbar">
+
+    <a href="discover.html" class="navbar__brand">
+        <span class="navbar__badge">NEST</span>
+        <span class="navbar__brand-text">MOVIE</span>
+    </a>
+
+    <nav class="navbar__links" aria-label="Main navigation">
+
+        <a href="discover.html">New Movie</a>
+
+        <!-- Genre Dropdown -->
+        <div class="navbar__dropdown">
+            <button class="navbar__dropbtn" type="button">
+                Genre <span>⌄</span>
+            </button>
+
+            <div class="navbar__dropdown-menu">
+                <a href="search.html">Sci-Fi</a>
+                <a href="search.html">Action</a>
+                <a href="search.html">Adventure</a>
+                <a href="search.html">Drama</a>
+                <a href="search.html">Thriller</a>
+                <a href="search.html">Animation</a>
+                <a href="search.html">Comedy</a>
+                <a href="search.html" class="dropdown-all">All Genres →</a>
+            </div>
+        </div>
+
+        <!-- Country Dropdown -->
+        <div class="navbar__dropdown">
+            <button class="navbar__dropbtn" type="button">
+                Country <span>⌄</span>
+            </button>
+
+            <div class="navbar__dropdown-menu">
+                <a href="search.html">United States</a>
+                <a href="search.html">United Kingdom</a>
+                <a href="search.html">South Korea</a>
+                <a href="search.html">Japan</a>
+                <a href="search.html">France</a>
+            </div>
+        </div>
+
+        <a href="search.html">Movie</a>
+        <a href="search.html">TV Series</a>
+
+        <a href="search.html" class="navbar__search"
+           aria-label="Search movies">⌕</a>
+
+    </nav>
+
+    <div class="navbar__actions">
+
+        <a href="watchlist.html" class="navbar__watchlist">
+            ♡ Watchlist
+        </a>
+
+        <div class="navbar__account">
+            <a href="login.html" class="navbar__login"
+               aria-current="page">Login</a>
+            <a href="register.html" class="navbar__register">Register</a>
+        </div>
+
+    </div>
+
+  </header>
+
+  <!-- Main Search & Filter Interface -->
+  <main class="search-page__main">
+
+    <!-- Header Section -->
+    <header class="search-header">
+      <div class="search-header__badge-row">
+        <span class="search-header__badge">SEARCH & DISCOVER</span>
+      </div>
+      <h1 class="search-header__title">Explore the Cinematic Universe</h1>
+      <p class="search-header__subtitle">
+        Filter through award-winning masterpieces, blockbusters, and hidden gems across global cinema.
+      </p>
+    </header>
+
+    <!-- Search Form & Advanced Filter Panel -->
+    <form id="search-form" class="search-form" role="search" novalidate>
+
+      <!-- Search Bar -->
+      <div class="search-form__bar">
+        <div class="search-input-wrapper">
+          <label for="search-input" class="visually-hidden">Search by movie title</label>
+          <input
+            type="search"
+            id="search-input"
+            name="q"
+            class="search-form__input"
+            placeholder="Search by movie title, actor, director, or keyword..."
+            autocomplete="off"
+          >
+          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search input" hidden>
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <fieldset id="filter-panel" class="filter-panel">
+        <legend class="visually-hidden">Discovery Filters</legend>
+
+        <div class="filter-panel__header">
+          <div class="filter-panel__title-box">
+            <span>Discovery Filters</span>
+            <span id="active-filter-badge" class="filter-panel__badge" hidden>0 active</span>
+          </div>
+
+          <button type="reset" id="filter-reset-btn" class="filter-panel__reset-btn">
+            <span>Reset Filters</span>
+          </button>
+        </div>
+
+        <div class="filter-panel__grid">
+
+          <!-- Genre Filter -->
+          <div class="filter-group">
+            <label for="genre-select" class="filter-group__label">
+              <span>Genre</span>
+            </label>
+            <select id="genre-select" name="genre" class="filter-group__select">
+              <option value="">All Genres</option>
+              <option value="Action">Action</option>
+              <option value="Adventure">Adventure</option>
+              <option value="Animation">Animation</option>
+              <option value="Comedy">Comedy</option>
+              <option value="Crime">Crime</option>
+              <option value="Documentary">Documentary</option>
+              <option value="Drama">Drama</option>
+              <option value="Fantasy">Fantasy</option>
+              <option value="Horror">Horror</option>
+              <option value="Mystery">Mystery</option>
+              <option value="Romance">Romance</option>
+              <option value="Sci-Fi">Sci-Fi</option>
+              <option value="Thriller">Thriller</option>
+            </select>
+          </div>
+
+          <!-- Rating Filter -->
+          <div class="filter-group">
+            <label for="rating-select" class="filter-group__label">
+              <span>Minimum Rating</span>
+            </label>
+            <select id="rating-select" name="rating" class="filter-group__select">
+              <option value="0">Any Rating</option>
+              <option value="9">★ 9.0+ (Masterpieces)</option>
+              <option value="8">★ 8.0+ (Great)</option>
+              <option value="7">★ 7.0+ (Good)</option>
+              <option value="6">★ 6.0+ (Decent)</option>
+              <option value="5">★ 5.0+ (Average)</option>
+            </select>
+          </div>
+
+          <!-- Release Year Filter -->
+          <div class="filter-group">
+            <label for="year-input" class="filter-group__label">
+              <span>Release Year</span>
+            </label>
+            <input
+              type="number"
+              id="year-input"
+              name="year"
+              class="filter-group__input"
+              placeholder="e.g. 2024"
+              min="1900"
+              max="2026"
+            >
+          </div>
+
+          <!-- Language Filter -->
+          <div class="filter-group">
+            <label for="language-select" class="filter-group__label">
+              <span>Language</span>
+            </label>
+            <select id="language-select" name="language" class="filter-group__select">
+              <option value="">All Languages</option>
+              <option value="English">English</option>
+              <option value="Amharic">Amharic</option>
+              <option value="Spanish">Spanish</option>
+              <option value="French">French</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Korean">Korean</option>
+              <option value="Japanese">Japanese</option>
+            </select>
+          </div>
+
+          <!-- Sort By -->
+          <div class="filter-group">
+            <label for="sort-select" class="filter-group__label">
+              <span>Sort By</span>
+            </label>
+            <select id="sort-select" name="sort" class="filter-group__select">
+              <option value="rating">Rating (Highest first)</option>
+              <option value="newest">Release Date (Newest)</option>
+              <option value="oldest">Release Date (Oldest)</option>
+              <option value="az">Title (A–Z)</option>
+            </select>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <!-- Results Summary -->
+      <div class="search-toolbar">
+        <div class="search-toolbar__count" aria-live="polite">
+          Showing <strong id="result-count">0</strong> movies
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Loading State -->
+    <div id="search-loading" class="state state--loading" hidden aria-live="polite">
+      <div class="state__spinner" aria-hidden="true"></div>
+      <p class="state__message">Loading movies…</p>
+    </div>
+
+    <!-- Empty State -->
+    <div id="search-empty" class="state state--empty" hidden aria-live="polite">
+      <h3 class="state__title">No movies match your filters</h3>
+      <p class="state__message">
+        We couldn't find any titles with the selected criteria. Try adjusting your genre, rating threshold, or search keywords.
+      </p>
+      <button type="button" id="empty-reset-btn" class="state__btn">Reset All Filters</button>
+    </div>
+
+    <!-- Error State -->
+    <div id="search-error" class="state state--error" hidden aria-live="assertive">
+      <h3 class="state__title">Unable to load movies</h3>
+      <p class="state__message">There was an issue fetching the movie catalog. Please check your connection and try again.</p>
+      <button type="button" id="retry-btn" class="state__btn">Try Again</button>
+    </div>
+
+    <!-- Movie Results -->
+    <section id="search-results" class="movie-grid" aria-label="Search results" aria-live="polite">
+      <!-- Person 4's movieCard component will insert movie cards dynamically here -->
+    </section>
+
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__container">
+      <p>&copy; 2026 Nestmovie. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Search JavaScript -->
+  <script type="module" src="../js/pages/search.js"></script>
+
+</body>
+</html>
