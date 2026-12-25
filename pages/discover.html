@@ -16,15 +16,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
-   <link rel="stylesheet" href="../css/components/navbar.css">
+    <link rel="stylesheet" href="../css/components/navbar.css">
     <link rel="stylesheet" href="../css/components/movie-card.css">
     <link rel="stylesheet" href="../css/components/footer.css">
     <link rel="stylesheet" href="../css/pages/home.css">
-   
 </head>
-<body>
 
 <body>
+
 <header class="site-navbar">
 
     <a href="discover.html" class="navbar__brand">
@@ -43,13 +42,13 @@
             </button>
 
             <div class="navbar__dropdown-menu">
-                <a href="search.html">Sci-Fi</a>
-                <a href="search.html">Action</a>
-                <a href="search.html">Adventure</a>
-                <a href="search.html">Drama</a>
-                <a href="search.html">Thriller</a>
-                <a href="search.html">Animation</a>
-                <a href="search.html">Comedy</a>
+                <a href="search.html?genre=sci-fi">Sci-Fi</a>
+                <a href="search.html?genre=action">Action</a>
+                <a href="search.html?genre=adventure">Adventure</a>
+                <a href="search.html?genre=drama">Drama</a>
+                <a href="search.html?genre=thriller">Thriller</a>
+                <a href="search.html?genre=animation">Animation</a>
+                <a href="search.html?genre=comedy">Comedy</a>
                 <a href="search.html" class="dropdown-all">All Genres →</a>
             </div>
         </div>
@@ -61,18 +60,19 @@
             </button>
 
             <div class="navbar__dropdown-menu">
-                <a href="search.html">United States</a>
-                <a href="search.html">United Kingdom</a>
-                <a href="search.html">South Korea</a>
-                <a href="search.html">Japan</a>
-                <a href="search.html">France</a>
+                <a href="search.html?country=united-states">United States</a>
+                <a href="search.html?country=united-kingdom">United Kingdom</a>
+                <a href="search.html?country=south-korea">South Korea</a>
+                <a href="search.html?country=japan">Japan</a>
+                <a href="search.html?country=france">France</a>
             </div>
         </div>
 
         <a href="search.html">Movie</a>
         <a href="search.html">TV Series</a>
 
-        <a href="search.html" class="navbar__search"
+        <a href="search.html"
+           class="navbar__search"
            aria-label="Search movies">⌕</a>
 
     </nav>
@@ -84,8 +84,7 @@
         </a>
 
         <div class="navbar__account">
-            <a href="login.html" class="navbar__login"
-               aria-current="page">Login</a>
+            <a href="login.html" class="navbar__login">Login</a>
             <a href="register.html" class="navbar__register">Register</a>
         </div>
 
@@ -93,250 +92,451 @@
 
 </header>
 
+<hr>
+
+<main>
+
+    <!-- Discover Hero Section -->
+    <section class="discover-hero">
+        <div class="discover-hero__content">
+
+            <span class="discover-hero__label">
+                WELCOME TO NESTMOVIE
+            </span>
+
+            <h1>Discover Your Next Favourite Movie</h1>
+
+            <p>
+                From unforgettable adventures to thrilling mysteries,
+                explore movies worth watching.
+            </p>
+
+            <form class="discover-hero__search"
+                  action="search.html"
+                  method="get">
+
+                <input
+                    type="search"
+                    id="search"
+                    name="q"
+                    placeholder="Search for movies..."
+                    aria-label="Search for movies"
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+        </div>
+    </section>
+
     <hr>
 
-    <main>
+    <!-- Featured Movie Section -->
+    <section class="featured">
 
-        
-<section class="discover-hero">
-    <div class="discover-hero__content">
-        <span class="discover-hero__label">
-            WELCOME TO NESTMOVIE
-        </span>
+        <div class="featured__content">
 
-        <h1>Discover Your Next Favourite Movie</h1>
+            <span class="featured__label">FEATURED MOVIE</span>
 
-        <p>
-            From unforgettable adventures to thrilling mysteries,
-            explore movies worth watching.
-        </p>
+            <h2 class="featured__title">Interstellar</h2>
 
-        <form class="discover-hero__search"
-              action="search.html" method="get">
+            <div class="featured__meta">
+                <span>2014</span>
+                <span>⭐ 8.7/10</span>
+                <span>Sci-Fi / Adventure</span>
+            </div>
 
-            <input
-                type="search"
-                id="search"
-                name="q"
-                placeholder="Search for movies..."
-                aria-label="Search for movies"
+            <p class="featured__description">
+                A team of explorers travels beyond this galaxy
+                to discover whether mankind has a future among the stars.
+            </p>
+
+            <a class="featured__button"
+               href="movie.html?id=interstellar">
+                Discover More
+            </a>
+
+        </div>
+
+        <div class="featured__poster">
+            <img
+                src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+                alt="Interstellar movie poster"
             >
-
-            <button type="submit">Search</button>
-        </form>
-    </div>
-</section>
-
-        <hr>
-
-        <section class="featured">
-    <div class="featured__content">
-        <span class="featured__label">FEATURED MOVIE</span>
-
-        <h2 class="featured__title">Interstellar</h2>
-
-        <div class="featured__meta">
-            <span>2014</span>
-            <span>⭐ 8.7/10</span>
-            <span>Sci-Fi / Adventure</span>
         </div>
 
-        <p class="featured__description">
-            A team of explorers travels beyond this galaxy
-            to discover whether mankind has a future among the stars.
-        </p>
-
-        <a class="featured__button" href="search.html?q=Interstellar">
-            Discover More
-        </a>
-    </div>
-
-    <div class="featured__poster">
-        <img
-            src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
-            alt="Interstellar movie poster"
-        >
-    </div>
-</section>
-
-        <hr>
-
-       <section class="popular">
-    <div class="section-heading">
-        <span class="section-heading__label">TRENDING NOW</span>
-        <h2>Popular Movies</h2>
-        <p>Explore movies everyone is talking about.</p>
-    </div>
-
-    <div class="movie-grid">
-        <article class="movie-card">
-            <img src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"
-                 alt="Inception movie poster">
-            <div class="movie-card__content">
-                <h3>Inception</h3>
-                <p>2010 · Sci-Fi / Thriller</p>
-                <span>⭐ 8.8/10</span>
-                <a href="search.html?q=Inception">View Movie</a>
-            </div>
-        </article>
-
-        <article class="movie-card">
-            <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
-                 alt="The Dark Knight movie poster">
-            <div class="movie-card__content">
-                <h3>The Dark Knight</h3>
-                <p>2008 · Action / Crime</p>
-                <span>⭐ 9.0/10</span>
-                <a href="search.html?q=The+Dark+Knight">View Movie</a>
-            </div>
-        </article>
-
-        <article class="movie-card">
-            <img src="https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg"
-                 alt="Avatar movie poster">
-            <div class="movie-card__content">
-                <h3>Avatar</h3>
-                <p>2009 · Fantasy / Sci-Fi</p>
-                <span>⭐ 7.9/10</span>
-                <a href="search.html?q=Avatar">View Movie</a>
-            </div>
-        </article>
-
-        <article class="movie-card">
-            <img src="https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg"
-                 alt="Titanic movie poster">
-            <div class="movie-card__content">
-                <h3>Titanic</h3>
-                <p>1997 · Romance / Drama</p>
-                <span>⭐ 7.9/10</span>
-                <a href="search.html?q=Titanic">View Movie</a>
-            </div>
-        </article>
-    </div>
-</section>
-
-        <hr>
-        <section class="top-rated">
-   <div class="section-heading">
-    <span class="section-heading__label">HIGHEST RATED</span>
-    <h2>Top Rated Movies</h2>
-    <p>Movies worth watching, chosen by movie lovers.</p>
-</div>
-<div class="movie-grid">
-    <article class="movie-card">
-        <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg"
-             alt="Oppenheimer movie poster">
-        <div class="movie-card__content">
-            <h3>Oppenheimer</h3>
-            <p>2023 · Drama / History</p>
-            <span>⭐ 8.3/10</span>
-            <a href="search.html?q=Oppenheimer">View Movie</a>
-        </div>
-    </article>
-
-    <article class="movie-card">
-        <img src="https://image.tmdb.org/t/p/w500/5KCVkau1HEl7ZzfPsKAPM0sMiKc.jpg"
-             alt="The Shawshank Redemption movie poster">
-        <div class="movie-card__content">
-            <h3>The Shawshank Redemption</h3>
-            <p>1994 · Drama</p>
-            <span>⭐ 9.3/10</span>
-            <a href="search.html?q=The+Shawshank+Redemption">View Movie</a>
-        </div>
-    </article>
-
-    <article class="movie-card">
-        <img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg"
-             alt="The Godfather movie poster">
-        <div class="movie-card__content">
-            <h3>The Godfather</h3>
-            <p>1972 · Crime / Drama</p>
-            <span>⭐ 9.2/10</span>
-            <a href="search.html?q=The+Godfather">View Movie</a>
-        </div>
-    </article>
-</div>
-<article class="movie-card">
-    <img src="https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg"
-         alt="The Lord of the Rings: The Return of the King movie poster">
-    <div class="movie-card__content">
-        <h3>The Lord of the Rings: The Return of the King</h3>
-        <p>2003 · Fantasy / Adventure</p>
-        <span>⭐ 9.0/10</span>
-        <a href="search.html?q=The+Lord+of+the+Rings">View Movie</a>
-    </div>
-</article>
-</section>
-
-        <section class="genres">
-    <div class="section-heading">
-        <span class="section-heading__label">FIND YOUR MOOD</span>
-        <h2>Explore Movie Genres</h2>
-        <p>Choose a genre and discover your next favourite film.</p>
-    </div>
-
-    <div class="genres__list">
-        <a href="search.html?genre=action">Action</a>
-        <a href="search.html?genre=adventure">Adventure</a>
-        <a href="search.html?genre=comedy">Comedy</a>
-        <a href="search.html?genre=drama">Drama</a>
-        <a href="search.html?genre=horror">Horror</a>
-        <a href="search.html?genre=romance">Romance</a>
-        <a href="search.html?genre=scifi">Science Fiction</a>
-        <a href="search.html?genre=thriller">Thriller</a>
-    </div>
-</section>
-        <hr>
-
-       <section class="more-movies">
-    <div class="section-heading">
-        <span class="section-heading__label">MORE TO EXPLORE</span>
-        <h2>More Movies to Discover</h2>
-        <p>Find more stories worth watching.</p>
-    </div>
-
-    <div class="movie-grid">
-       <article class="movie-card">
-    <img src="https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg"
-         alt="Dune movie poster">
-    <div class="movie-card__content">
-        <h3>Dune</h3>
-        <p>2021 · Sci-Fi / Adventure</p>
-        <a href="search.html?q=Dune">View Movie</a>
-    </div>
-</article>
-
-        <article class="movie-card">
-            <img src="https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg"
-                 alt="Spider-Man: Across the Spider-Verse movie poster">
-            <div class="movie-card__content">
-                <h3>Spider-Man: Across the Spider-Verse</h3>
-                <p>2023 · Animation / Action</p>
-                <a href="search.html?q=Spider-Man">View Movie</a>
-            </div>
-        </article>
-    </div>
-</section>
-        <hr>
-
-        <section class="watchlist-cta">
-    <div class="watchlist-cta__content">
-        <span>YOUR NEXT MOVIE NIGHT STARTS HERE</span>
-        <h2>Save Movies You Love</h2>
-        <p>
-            Keep track of the movies you want to watch
-            and build your personal movie collection.
-        </p>
-        <a href="watchlist.html">Explore My Watchlist</a>
-    </div>
-</section>
-
-    </main>
+    </section>
 
     <hr>
 
-    <footer class="footer">
+    <!-- Popular Movies Section -->
+    <section class="popular">
+
+        <div class="section-heading">
+            <span class="section-heading__label">TRENDING NOW</span>
+            <h2>Popular Movies</h2>
+            <p>Explore movies everyone is talking about.</p>
+        </div>
+
+        <div class="movie-grid">
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar movie poster">
+                <div class="movie-card__content">
+                    <h3>Interstellar</h3>
+                    <p>2014 · Sci-Fi / Adventure / Drama</p>
+                    <span>⭐ 8.7/10</span>
+                    <a href="movie.html?id=interstellar">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight movie poster">
+                <div class="movie-card__content">
+                    <h3>The Dark Knight</h3>
+                    <p>2008 · Action / Drama / Thriller</p>
+                    <span>⭐ 9.0/10</span>
+                    <a href="movie.html?id=the-dark-knight">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg" alt="The Lord of the Rings movie poster">
+                <div class="movie-card__content">
+                    <h3>The Lord of the Rings</h3>
+                    <p>2001 · Adventure / Drama</p>
+                    <span>⭐ 8.9/10</span>
+                    <a href="movie.html?id=lord-of-the-rings">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Inception movie poster">
+                <div class="movie-card__content">
+                    <h3>Inception</h3>
+                    <p>2010 · Sci-Fi / Action / Thriller</p>
+                    <span>⭐ 8.8/10</span>
+                    <a href="movie.html?id=inception">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg" alt="The Matrix movie poster">
+                <div class="movie-card__content">
+                    <h3>The Matrix</h3>
+                    <p>1999 · Sci-Fi / Action</p>
+                    <span>⭐ 8.7/10</span>
+                    <a href="movie.html?id=the-matrix">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg" alt="The Avengers movie poster">
+                <div class="movie-card__content">
+                    <h3>The Avengers</h3>
+                    <p>2012 · Action / Adventure / Sci-Fi</p>
+                    <span>⭐ 8.0/10</span>
+                    <a href="movie.html?id=the-avengers">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/b1xCNnyrPebIc7EWNZIa6jhb1Ww.jpg" alt="Jurassic Park movie poster">
+                <div class="movie-card__content">
+                    <h3>Jurassic Park</h3>
+                    <p>1993 · Adventure / Sci-Fi / Thriller</p>
+                    <span>⭐ 8.2/10</span>
+                    <a href="movie.html?id=jurassic-park">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/vuza0WqY239yBXOadKlGwJsZJFE.jpg" alt="The Truman Show movie poster">
+                <div class="movie-card__content">
+                    <h3>The Truman Show</h3>
+                    <p>1998 · Comedy / Drama / Sci-Fi</p>
+                    <span>⭐ 8.2/10</span>
+                    <a href="movie.html?id=the-truman-show">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg" alt="Spider-Man Into the Spider-Verse movie poster">
+                <div class="movie-card__content">
+                    <h3>Spider-Man: Into the Spider-Verse</h3>
+                    <p>2018 · Animation / Action / Adventure</p>
+                    <span>⭐ 8.4/10</span>
+                    <a href="movie.html?id=spider-man-spider-verse">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg" alt="The Grand Budapest Hotel movie poster">
+                <div class="movie-card__content">
+                    <h3>The Grand Budapest Hotel</h3>
+                    <p>2014 · Comedy / Drama</p>
+                    <span>⭐ 8.1/10</span>
+                    <a href="movie.html?id=grand-budapest-hotel">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg" alt="Harry Potter and the Philosopher's Stone movie poster">
+                <div class="movie-card__content">
+                    <h3>Harry Potter and the Philosopher's Stone</h3>
+                    <p>2001 · Adventure / Drama</p>
+                    <span>⭐ 7.7/10</span>
+                    <a href="movie.html?id=harry-potter-philosophers-stone">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/22ngurXbLqab7Sko6aTSdwOCe5W.jpg" alt="Sherlock Holmes movie poster">
+                <div class="movie-card__content">
+                    <h3>Sherlock Holmes</h3>
+                    <p>2009 · Action / Adventure / Thriller</p>
+                    <span>⭐ 7.6/10</span>
+                    <a href="movie.html?id=sherlock-holmes">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/vNVFt6dtcqnI7hqa6LFBUibuFiw.jpg" alt="Train to Busan movie poster">
+                <div class="movie-card__content">
+                    <h3>Train to Busan</h3>
+                    <p>2016 · Action / Thriller / Drama</p>
+                    <span>⭐ 7.6/10</span>
+                    <a href="movie.html?id=train-to-busan">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parasite movie poster">
+                <div class="movie-card__content">
+                    <h3>Parasite</h3>
+                    <p>2019 · Thriller / Drama / Comedy</p>
+                    <span>⭐ 8.5/10</span>
+                    <a href="movie.html?id=parasite">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg" alt="Your Name movie poster">
+                <div class="movie-card__content">
+                    <h3>Your Name</h3>
+                    <p>2016 · Animation / Drama</p>
+                    <span>⭐ 8.4/10</span>
+                    <a href="movie.html?id=your-name">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg" alt="Spirited Away movie poster">
+                <div class="movie-card__content">
+                    <h3>Spirited Away</h3>
+                    <p>2001 · Animation / Adventure</p>
+                    <span>⭐ 8.6/10</span>
+                    <a href="movie.html?id=spirited-away">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/oTKduWL2tpIKEmkAqF4mFEAWAsv.jpg" alt="Amelie movie poster">
+                <div class="movie-card__content">
+                    <h3>Amélie</h3>
+                    <p>2001 · Comedy / Drama</p>
+                    <span>⭐ 8.3/10</span>
+                    <a href="movie.html?id=amelie">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/1QU7HKgsQbGpzsJbJK4pAVQV9F5.jpg" alt="The Intouchables movie poster">
+                <div class="movie-card__content">
+                    <h3>The Intouchables</h3>
+                    <p>2011 · Comedy / Drama</p>
+                    <span>⭐ 8.5/10</span>
+                    <a href="movie.html?id=the-intouchables">View Movie</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- Top Rated Movies Section -->
+    <section class="top-rated">
+
+        <div class="section-heading">
+            <span class="section-heading__label">HIGHEST RATED</span>
+            <h2>Top Rated Movies</h2>
+            <p>Movies worth watching, chosen by movie lovers.</p>
+        </div>
+
+        <div class="movie-grid">
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/5KCVkau1HEl7ZzfPsKAPM0sMiKc.jpg"
+                     alt="The Shawshank Redemption movie poster">
+                <div class="movie-card__content">
+                    <h3>The Shawshank Redemption</h3>
+                    <p>1994 · Drama</p>
+                    <span>⭐ 9.3/10</span>
+                    <a href="movie.html?id=shawshank-redemption">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/3bhf9r3i3YfJf2gkK9v1j8j9w5B.jpg"
+                     alt="The Godfather movie poster">
+                <div class="movie-card__content">
+                    <h3>The Godfather</h3>
+                    <p>1972 · Drama</p>
+                    <span>⭐ 9.2/10</span>
+                    <a href="movie.html?id=the-godfather">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg"
+                     alt="The Lord of the Rings: The Return of the King movie poster">
+                <div class="movie-card__content">
+                    <h3>The Lord of the Rings: The Return of the King</h3>
+                    <p>2003 · Adventure / Drama</p>
+                    <span>⭐ 9.0/10</span>
+                    <a href="movie.html?id=return-of-the-king">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+                     alt="Interstellar movie poster">
+                <div class="movie-card__content">
+                    <h3>Interstellar</h3>
+                    <p>2014 · Sci-Fi / Adventure / Drama</p>
+                    <span>⭐ 8.7/10</span>
+                    <a href="movie.html?id=interstellar">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"
+                     alt="Parasite movie poster">
+                <div class="movie-card__content">
+                    <h3>Parasite</h3>
+                    <p>2019 · Thriller / Drama / Comedy</p>
+                    <span>⭐ 8.5/10</span>
+                    <a href="movie.html?id=parasite">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/1QU7HKgsQbGpzsJbJK4pAVQV9F5.jpg"
+                     alt="The Intouchables movie poster">
+                <div class="movie-card__content">
+                    <h3>The Intouchables</h3>
+                    <p>2011 · Comedy / Drama</p>
+                    <span>⭐ 8.5/10</span>
+                    <a href="movie.html?id=the-intouchables">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg"
+                     alt="Spirited Away movie poster">
+                <div class="movie-card__content">
+                    <h3>Spirited Away</h3>
+                    <p>2001 · Animation / Adventure</p>
+                    <span>⭐ 8.6/10</span>
+                    <a href="movie.html?id=spirited-away">View Movie</a>
+                </div>
+            </article>
+
+            <article class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg"
+                     alt="Oppenheimer movie poster">
+                <div class="movie-card__content">
+                    <h3>Oppenheimer</h3>
+                    <p>2023 · Drama</p>
+                    <span>⭐ 8.3/10</span>
+                    <a href="movie.html?id=oppenheimer">View Movie</a>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <hr>
+
+    <!-- More Movies Section -->
+    <section class="more-movies">
+
+        <div class="section-heading">
+            <span class="section-heading__label">KEEP EXPLORING</span>
+            <h2>More Movies to Discover</h2>
+            <p>Explore our full movie collection and find your next favourite.</p>
+        </div>
+
+        <div class="more-movies__action">
+            <a href="search.html">Explore All Movies</a>
+        </div>
+
+    </section>
+
+    <hr>
+
+    <!-- Explore Genres Section -->
+    <section class="genres">
+
+        <div class="section-heading">
+            <span class="section-heading__label">FIND YOUR MOOD</span>
+            <h2>Explore Movie Genres</h2>
+            <p>Choose a genre and discover your next favourite film.</p>
+        </div>
+
+        <div class="genres__list">
+            <a href="search.html?genre=sci-fi">Sci-Fi</a>
+            <a href="search.html?genre=action">Action</a>
+            <a href="search.html?genre=adventure">Adventure</a>
+            <a href="search.html?genre=drama">Drama</a>
+            <a href="search.html?genre=thriller">Thriller</a>
+            <a href="search.html?genre=animation">Animation</a>
+            <a href="search.html?genre=comedy">Comedy</a>
+        </div>
+
+    </section>
+
+    <hr>
+
+    <!-- Watchlist Call to Action -->
+    <section class="watchlist-cta">
+
+        <div class="watchlist-cta__content">
+            <span>YOUR NEXT MOVIE NIGHT STARTS HERE</span>
+
+            <h2>Save Movies You Love</h2>
+
+            <p>
+                Keep track of the movies you want to watch
+                and build your personal movie collection.
+            </p>
+
+            <a href="watchlist.html">Explore My Watchlist</a>
+        </div>
+
+    </section>
+
+</main>
+
+<hr>
+
+<!-- Footer -->
+<footer class="footer">
+
     <div class="footer__content">
+
         <div class="footer__brand">
             <a href="discover.html">Nest<span>Movie</span></a>
             <p>Your destination for discovering great movies and unforgettable stories.</p>
@@ -351,17 +551,23 @@
 
         <div class="footer__links">
             <h3>Popular Genres</h3>
+            <a href="search.html?genre=sci-fi">Sci-Fi</a>
             <a href="search.html?genre=action">Action</a>
+            <a href="search.html?genre=adventure">Adventure</a>
             <a href="search.html?genre=drama">Drama</a>
-            <a href="search.html?genre=scifi">Science Fiction</a>
             <a href="search.html?genre=thriller">Thriller</a>
+            <a href="search.html?genre=animation">Animation</a>
+            <a href="search.html?genre=comedy">Comedy</a>
         </div>
+
     </div>
 
     <div class="footer__bottom">
         <p>&copy; 2026 NestMovie. All rights reserved.</p>
         <p>Movie poster images are served by TMDB.</p>
     </div>
+
 </footer>
+
 </body>
 </html>
