@@ -1,121 +1,210 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Create your Nestmovie account.">
-  <title>Create Account — Nestmovie</title>
-  <link rel="stylesheet" href="../css/auth.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your NestMovie account.">
+
+    <title>Register - NestMovie</title>
+
+    <!-- Shared Navbar CSS -->
+    <link rel="stylesheet" href="../css/components/navbar.css">
+
+    <!-- Registration Page CSS -->
+    <link rel="stylesheet" href="../css/auth.css">
 </head>
+
 <body>
- <header>
-    <nav aria-label="Main navigation">
-      <a href="../index.html">Nestmovie</a>
-      <ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="search.html">Search</a></li>
-        <li><a href="watchlist.html">My Watchlist</a></li>
-      </ul>
+
+    <!-- Shared NestMovie Navigation -->
+   <header class="site-navbar">
+
+    <a href="discover.html" class="navbar__brand">
+        <span class="navbar__badge">NEST</span>
+        <span class="navbar__brand-text">MOVIE</span>
+    </a>
+
+    <nav class="navbar__links" aria-label="Main navigation">
+
+        <a href="discover.html">New Movie</a>
+
+        <!-- Genre Dropdown -->
+        <div class="navbar__dropdown">
+            <button class="navbar__dropbtn" type="button">
+                Genre <span>⌄</span>
+            </button>
+
+            <div class="navbar__dropdown-menu">
+                <a href="search.html">Sci-Fi</a>
+                <a href="search.html">Action</a>
+                <a href="search.html">Adventure</a>
+                <a href="search.html">Drama</a>
+                <a href="search.html">Thriller</a>
+                <a href="search.html">Animation</a>
+                <a href="search.html">Comedy</a>
+                <a href="search.html" class="dropdown-all">All Genres →</a>
+            </div>
+        </div>
+
+        <!-- Country Dropdown -->
+        <div class="navbar__dropdown">
+            <button class="navbar__dropbtn" type="button">
+                Country <span>⌄</span>
+            </button>
+
+            <div class="navbar__dropdown-menu">
+                <a href="search.html">United States</a>
+                <a href="search.html">United Kingdom</a>
+                <a href="search.html">South Korea</a>
+                <a href="search.html">Japan</a>
+                <a href="search.html">France</a>
+            </div>
+        </div>
+
+        <a href="search.html">Movie</a>
+        <a href="search.html">TV Series</a>
+
+        <a href="search.html" class="navbar__search"
+           aria-label="Search movies">⌕</a>
+
     </nav>
-  </header>
-<main>
-    <section aria-labelledby="register-heading">
 
-      <h1 id="register-heading">Create your account</h1>
-      <p>Join Nestmovie to keep track of the movies you love.</p>
+    <div class="navbar__actions">
 
-      <form action="#" method="post">
+        <a href="watchlist.html" class="navbar__watchlist">
+            ♡ Watchlist
+        </a>
 
-        <div>
-          <label for="name">Full Name</label>
-          <input type="text" id="name" name="name"
-            placeholder="Enter your full name"
-            autocomplete="name" required>
+        <div class="navbar__account">
+            <a href="login.html" class="navbar__login"
+               aria-current="page">Login</a>
+            <a href="register.html" class="navbar__register">Register</a>
         </div>
 
-        <div>
-          <label for="username">Username</label>
-          <input type="text" id="username" name="username"
-            placeholder="Choose a username"
-            autocomplete="username" required>
-        </div>
+    </div>
 
-        <div>
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email"
-            placeholder="Enter your email"
-            autocomplete="email" required>
-        </div>
+</header>
+ <!-- Registration Content -->
+    <main>
+        <section aria-labelledby="register-heading">
 
-        <div>
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password"
-            placeholder="Create a password"
-            minlength="8"
-            autocomplete="new-password" required>
-        </div>
+            <h1 id="register-heading">Create Your Account</h1>
 
-        <div>
-          <label for="confirm-password">Confirm Password</label>
-          <input type="password" id="confirm-password"
-            name="confirm-password"
-            placeholder="Confirm your password"
-            minlength="8"
-            autocomplete="new-password" required>
-        </div>
+            <p>
+                Join NestMovie and discover your next favorite movie.
+            </p>
 
-        <fieldset>
-          <legend>Choose your favorite genres</legend>
+            <form action="#" method="post">
 
-          <label>
-            <input type="checkbox" name="genres" value="action">
-            Action
-          </label>
+                <div>
+                    <label for="fullname">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Enter your full name"
+                        minlength="3"
+                        required>
+                </div>
 
-          <label>
-            <input type="checkbox" name="genres" value="comedy">
-            Comedy
-          </label>
+                <div>
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        minlength="3"
+                        required>
+                </div>
 
-          <label>
-            <input type="checkbox" name="genres" value="drama">
-            Drama
-          </label>
+                <div>
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+                </div>
 
-          <label>
-            <input type="checkbox" name="genres" value="horror">
-            Horror
-          </label>
+                <div>
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+                </div>
 
-          <label>
-            <input type="checkbox" name="genres" value="romance">
-            Romance
-          </label>
+                <div>
+                    <label for="confirm-password">
+                        Confirm Password
+                    </label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm-password"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+                </div>
 
-          <label>
-            <input type="checkbox" name="genres" value="thriller">
-            Thriller
-          </label>
-        </fieldset>
+                <fieldset>
+                    <legend>Favorite Movie Genres</legend>
 
-        <button type="submit">Create Account</button>
+                    <label>
+                        <input type="checkbox" name="genres" value="action">
+                        Action
+                    </label>
 
-      </form>
+                    <label>
+                        <input type="checkbox" name="genres" value="comedy">
+                        Comedy
+                    </label>
 
-      <p>Already have an account?
-        <a href="login.html">Log in</a>
-      </p>
+                    <label>
+                        <input type="checkbox" name="genres" value="drama">
+                        Drama
+                    </label>
 
-      <p>
-        <a href="discover.html">Continue browsing movies</a>
-      </p>
+                    <label>
+                        <input type="checkbox" name="genres" value="romance">
+                        Romance
+                    </label>
 
-    </section>
-  </main>
+                    <label>
+                        <input type="checkbox" name="genres" value="horror">
+                        Horror
+                    </label>
 
-  <footer>
-    <p>Nestmovie — find your next watch.</p>
-  </footer>
+                    <label>
+                        <input type="checkbox" name="genres" value="thriller">
+                        Thriller
+                    </label>
+                </fieldset>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <p>
+                Already have an account?
+                <a href="login.html">Login here</a>
+            </p>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>NestMovie - Find your next watch.</p>
+    </footer>
 
 </body>
 </html>
