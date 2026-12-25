@@ -177,3 +177,126 @@ body.dark-mode {
     background-color: #080d1b;
     color: #ffffff;
 }
+
+
+/* ===== Profile Page Improvements ===== */
+
+/* Smooth transitions */
+.profile-container section {
+    transition: border-color 0.3s ease;
+}
+
+.profile-container section:hover {
+    border-color: #3b4b68;
+}
+
+/* Input focus effects */
+.profile-container input:not([type="checkbox"]):not([type="file"]):focus,
+.profile-container select:focus {
+    border-color: #facc15;
+    box-shadow: 0 0 5px rgba(250, 204, 21, 0.25);
+}
+
+/* Keyboard accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #facc15;
+    outline-offset: 3px;
+}
+
+/* ===== Responsive Design ===== */
+
+@media (max-width: 768px) {
+    header {
+        padding: 18px 20px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .profile-container {
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    .profile-container section {
+        padding: 22px;
+    }
+
+    .profile-container h1 {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-container {
+        padding: 10px;
+    }
+
+    .profile-container section {
+        padding: 18px;
+    }
+
+    .favorite-genres label {
+        margin: 5px 2px;
+        padding: 10px 13px;
+    }
+
+    .profile-picture img {
+        width: 110px;
+        height: 110px;
+    }
+
+    footer {
+        padding: 18px;
+    }
+}
+
+
+/* ===== User Preferences ===== */
+
+.user-preferences form > div {
+    margin-bottom: 20px;
+}
+
+.user-preferences label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.user-preferences select {
+    width: 100%;
+    padding: 13px;
+    background-color: #080d1b;
+    color: #ffffff;
+    border: 1px solid #34415b;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.user-preferences select:hover {
+    border-color: #facc15;
+}
+
+.user-preferences select:focus {
+    border-color: #facc15;
+    outline: none;
+    box-shadow: 0 0 5px rgba(250, 204, 21, 0.25);
+}
+
+.user-preferences button {
+    margin-top: 10px;
+}
