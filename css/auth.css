@@ -1,0 +1,299 @@
+
+/* ===== NestMovie Authentication Pages ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #080d1b;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Header and Navigation ===== */
+
+header {
+    background-color: #10182b;
+    padding: 20px 7%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav > a {
+    color: #facc15;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav ul a:hover {
+    color: #facc15;
+}
+
+/* ===== Registration Card ===== */
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+main section {
+    width: 100%;
+    max-width: 550px;
+    background-color: #111b30;
+    border: 1px solid #263149;
+    border-radius: 14px;
+    padding: 35px;
+}
+
+h1 {
+    color: #facc15;
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 30px;
+}
+
+section > p {
+    color: #aab4c8;
+    text-align: center;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* ===== Form Fields ===== */
+
+form > div {
+    margin-bottom: 18px;
+}
+
+form > div label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 13px;
+    background-color: #080d1b;
+    border: 1px solid #34415b;
+    border-radius: 7px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+input::placeholder {
+    color: #7f8ba3;
+}
+
+input:focus {
+    border-color: #facc15;
+    box-shadow: 0 0 5px rgba(250, 204, 21, 0.3);
+}
+
+/* ===== Favorite Genres ===== */
+
+fieldset {
+    border: 1px solid #34415b;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 22px;
+}
+
+legend {
+    color: #facc15;
+    padding: 0 8px;
+    font-weight: bold;
+}
+
+fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: #1b2942;
+    padding: 9px 13px;
+    margin: 5px 3px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+fieldset label:hover {
+    background-color: #35425b;
+}
+
+input[type="checkbox"] {
+    accent-color: #facc15;
+    cursor: pointer;
+}
+
+/* ===== Submit Button ===== */
+
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #facc15;
+    color: #080d1b;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #eab308;
+}
+
+/* ===== Links ===== */
+
+section a {
+    color: #facc15;
+    text-decoration: none;
+}
+
+section a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Footer ===== */
+
+footer {
+    background-color: #10182b;
+    color: #aab4c8;
+    text-align: center;
+    padding: 18px;
+}
+
+/* ===== Responsive Design ===== */
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    main section {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* ===== Login Page: Remember Me and Forgot Password ===== */
+
+form > div:has(input[type="checkbox"]) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+form > div:has(input[type="checkbox"]) label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-weight: normal;
+}
+
+form > div:has(input[type="checkbox"]) input[type="checkbox"] {
+    accent-color: #facc15;
+    cursor: pointer;
+}
+
+form > div:has(input[type="checkbox"]) a {
+    color: #facc15;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+form > div:has(input[type="checkbox"]) a:hover {
+    text-decoration: underline;
+}
+
+
+/* ===== Logout Page ===== */
+
+main section button {
+    margin-top: 15px;
+    margin-bottom: 18px;
+}
+
+main section > a {
+    display: block;
+    text-align: center;
+    color: #aab4c8;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+main section > a:hover {
+    color: #facc15;
+}
+
+
+/* ===== Form Validation Styling ===== */
+
+/* Highlight invalid fields */
+input:invalid:not(:placeholder-shown) {
+    border-color: #ef4444;
+}
+
+/* Highlight valid fields */
+input:valid:not(:placeholder-shown) {
+    border-color: #22c55e;
+}
+
+/* Highlight fields when focused */
+input:focus {
+    outline: none;
+    border-color: #facc15;
+    box-shadow: 0 0 5px rgba(250, 204, 21, 0.3);
+}
+
+/* Highlight required fields */
+input:required {
+    background-color: #080d1b;
+}
