@@ -33,57 +33,19 @@
 
 <body class="search-page">
 
-  <!-- Shared Main Navigation -->
-  <header class="site-navbar">
-
-    <a href="discover.html" class="navbar__brand">
-        <span class="navbar__badge">NEST</span>
-        <span class="navbar__brand-text">MOVIE</span>
-    </a>
-
-    <nav class="navbar__links" aria-label="Main navigation">
-
-        <a href="discover.html">New Movie</a>
-
-        <!-- Genre Dropdown -->
-        <div class="navbar__dropdown">
-            <button class="navbar__dropbtn" type="button">
-                Genre <span>⌄</span>
-            </button>
-
-            <div class="navbar__dropdown-menu">
-                <a href="search.html">Sci-Fi</a>
-                <a href="search.html">Action</a>
-                <a href="search.html">Adventure</a>
-                <a href="search.html">Drama</a>
-                <a href="search.html">Thriller</a>
-                <a href="search.html">Animation</a>
-                <a href="search.html">Comedy</a>
-                <a href="search.html" class="dropdown-all">All Genres →</a>
-            </div>
-        </div>
-
-        <!-- Country Dropdown -->
-        <div class="navbar__dropdown">
-            <button class="navbar__dropbtn" type="button">
-                Country <span>⌄</span>
-            </button>
-
-            <div class="navbar__dropdown-menu">
-                <a href="search.html">United States</a>
-                <a href="search.html">United Kingdom</a>
-                <a href="search.html">South Korea</a>
-                <a href="search.html">Japan</a>
-                <a href="search.html">France</a>
-            </div>
-        </div>
-
-        <a href="search.html">Movie</a>
-        <a href="search.html">TV Series</a>
-
-        <a href="search.html" class="navbar__search"
-           aria-label="Search movies">⌕</a>
-
+  <!-- Main Navigation  -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html" class="navbar__logo">
+        <span class="navbar__logo-badge">NEST</span>
+        <span class="navbar__logo-text">MOVIE</span>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="../index.html" class="navbar__link">Home</a></li>
+        <li><a href="search.html" class="navbar__link active" aria-current="page">Search</a></li>
+        <li><a href="watchlist.html" class="navbar__link">My Watchlist</a></li>
+        <li><a href="login.html" class="navbar__link">Login</a></li>
+      </ul>
     </nav>
 
     <div class="navbar__actions">
@@ -121,7 +83,10 @@
 
       <!-- Search Bar -->
       <div class="search-form__bar">
-        <div class="search-input-wrapper">
+          <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
           <label for="search-input" class="visually-hidden">Search by movie title</label>
           <input
             type="search"
@@ -131,10 +96,6 @@
             placeholder="Search by movie title, actor, director, or keyword..."
             autocomplete="off"
           >
-          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search input" hidden>
-            Clear
-          </button>
-        </div>
       </div>
 
       <!-- Filter Controls -->
@@ -177,7 +138,7 @@
             </select>
           </div>
 
-          <!-- Rating Filter -->
+          <!-- Rating Filter 0-10-->
           <div class="filter-group">
             <label for="rating-select" class="filter-group__label">
               <span>Minimum Rating</span>
@@ -198,11 +159,10 @@
               <span>Release Year</span>
             </label>
             <input
-              type="number"
+              type="date"
               id="year-input"
               name="year"
               class="filter-group__input"
-              placeholder="e.g. 2024"
               min="1900"
               max="2026"
             >
@@ -250,6 +210,7 @@
 
     </form>
 
+    
     <!-- Loading State -->
     <div id="search-loading" class="state state--loading" hidden aria-live="polite">
       <div class="state__spinner" aria-hidden="true"></div>
@@ -285,8 +246,6 @@
       <p>&copy; 2026 Nestmovie. All rights reserved.</p>
     </div>
   </footer>
-
-  <!-- Search JavaScript -->
   <script type="module" src="../js/pages/search.js"></script>
 
 </body>
