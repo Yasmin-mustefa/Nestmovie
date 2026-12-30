@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="../css/components/movie-card.css">
     <link rel="stylesheet" href="../css/components/footer.css">
     <link rel="stylesheet" href="../css/pages/home.css">
+    <script type="module" src="../js/pages/home.js"></script>
 </head>
 
 <body>
@@ -152,7 +153,7 @@
             </p>
 
             <a class="featured__button"
-               href="movie.html?id=interstellar">
+               href="movie.html?id=m004">
                 Discover More
             </a>
 
@@ -169,6 +170,20 @@
 
     <hr>
 
+    <!-- New Movies Section (populated dynamically from data/movies.json) -->
+    <section class="popular new-movies" id="new-movies">
+
+        <div class="section-heading">
+            <span class="section-heading__label">RECENTLY ADDED &amp; NEWEST</span>
+            <h2>New Movies</h2>
+            <p>Latest releases and featured additions from the NestMovie catalog.</p>
+        </div>
+
+        <div class="movie-grid" id="new-movies-grid"></div>
+    </section>
+
+    <hr>
+
     <!-- Popular Movies Section -->
     <section class="popular">
 
@@ -178,7 +193,7 @@
             <p>Explore movies everyone is talking about.</p>
         </div>
 
-        <div class="movie-grid">
+        <div class="movie-grid" id="popular-movies-grid">
 
             <article class="movie-card">
                 <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar movie poster">
@@ -291,7 +306,7 @@
             </article>
 
             <article class="movie-card">
-                <img src="https://image.tmdb.org/t/p/w500/22ngurXbLqab7Sko6aTSdwOCe5W.jpg" alt="Sherlock Holmes movie poster">
+                <img src="../assets/images/posters/sherlock-holmes-poster.jpg" alt="Sherlock Holmes movie poster">
                 <div class="movie-card__content">
                     <h3>Sherlock Holmes</h3>
                     <p>2009 · Action / Adventure / Thriller</p>
@@ -374,7 +389,7 @@
             <p>Movies worth watching, chosen by movie lovers.</p>
         </div>
 
-        <div class="movie-grid">
+        <div class="movie-grid" id="top-rated-grid">
 
             <article class="movie-card">
                 <img src="https://image.tmdb.org/t/p/w500/5KCVkau1HEl7ZzfPsKAPM0sMiKc.jpg"
@@ -388,7 +403,7 @@
             </article>
 
             <article class="movie-card">
-                <img src="https://image.tmdb.org/t/p/w500/3bhf9r3i3YfJf2gkK9v1j8j9w5B.jpg"
+                <img src="../assets/images/posters/the-godfather-poster.jpg"
                      alt="The Godfather movie poster">
                 <div class="movie-card__content">
                     <h3>The Godfather</h3>

@@ -1,441 +1,389 @@
+/* =========================================================
+   NestMovie — Movie Details Page Controller (ES Module)
+   File: js/pages/movie-details.js
+   ========================================================= */
 
-/* NestMovie — Movie Details page
- * Reads ../data/movies.json and selects a movie using ?id=<movie-id>.
- */
-(() => {
-    "use strict";
+import { loadDetailsDeps } from "../features/details/deps.js";
+import { setupTrailer } from "../features/details/trailerModal.js";
+import { renderGallery } from "../features/details/gallery.js";
+import { renderRatingWidget } from "../features/details/ratingWidget.js";
+import { renderSimilarMovies } from "../features/details/similarMovies.js";
+import {
+    BACKDROP_FALLBACK_DATA_URI,
+    POSTER_FALLBACK_DATA_URI
+} from "../components/movieCard.js";
 
-    const $ = (selector) => document.querySelector(selector);
-    const params = new URLSearchParams(window.location.search);
-    const requestedId = params.get("id");
+const $ = (selector) => document.querySelector(selector);
 
-    const elements = {
-        backdrop: $("#movie-backdrop"),
-        poster: $("#movie-poster"),
-        title: $("#movie-title"),
-        tagline: $("#movie-tagline"),
-        genres: $("#movie-genres"),
-        facts: $("#quick-facts"),
-        imdb: $("#imdb-score"),
-        votes: $("#imdb-votes"),
-        tomatoes: $("#tomato-score"),
-        metascore: $("#metascore"),
-        synopsis: $("#movie-synopsis"),
-        information: $("#movie-information"),
-        cast: $("#cast-list"),
-        trailer: $("#trailer-preview"),
-        reviews: $("#reviews-list"),
-        similar: $("#similar-movies"),
-        dialog: $("#trailer-dialog"),
-        dialogVideo: $("#dialog-video"),
-        dialogTitle: $("#trailer-dialog-title")
+const elements = {
+    backdrop: $("#movie-backdrop"),
+    notFoundPanel: $("#not-found-panel"),
+    notFoundMessage: $("#not-found-message"),
+    movieContent: $("#movie-content"),
+    poster: $("#movie-poster"),
+    title: $("#movie-title"),
+    genres: $("#movie-genres"),
+    facts: $("#quick-facts"),
+    rating: $("#movie-rating"),
+    ratingStars: $("#rating-stars"),
+    ratingStatus: $("#rating-status"),
+    synopsis: $("#movie-synopsis"),
+    information: $("#movie-information"),
+    cast: $("#cast-list"),
+    gallery: $("#movie-gallery"),
+    galleryDialog: $("#gallery-dialog"),
+    trailerPreview: $("#trailer-preview"),
+    youtubeLink: $("#watch-on-youtube"),
+    openTrailerBtn: $("#open-trailer"),
+    openTheaterBtn: $("#open-theater"),
+    trailerDialog: $("#trailer-dialog"),
+    watchlistBtn: $("#watchlist-button"),
+    shareBtn: $("#share-movie"),
+    similar: $("#similar-movies")
+};
+
+function safeText(value, fallback = "Not available") {
+    if (value === undefined || value === null || value === "") {
+        return fallback;
+    }
+    return String(value);
+}
+
+function deriveYear(releaseDate) {
+    if (!releaseDate) return "";
+    const match = String(releaseDate).match(/^(\d{4})/);
+    return match ? match[1] : "";
+}
+
+function formatRuntime(minutes) {
+    const num = Number(minutes);
+    if (!Number.isFinite(num) || num <= 0) return "";
+    const hrs = Math.floor(num / 60);
+    const mins = num % 60;
+    if (hrs === 0) return `${mins} min`;
+    return mins === 0 ? `${hrs}h` : `${hrs}h ${mins}m`;
+}
+
+function formatCountries(movie) {
+    if (Array.isArray(movie?.countries) && movie.countries.length) {
+        return movie.countries.filter(Boolean).join(", ");
+    }
+    return movie?.country ? String(movie.country) : "";
+}
+
+function getInitials(name) {
+    const parts = String(name || "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+    if (!parts.length) return "?";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function showNotFound(message) {
+    document.title = "Movie not found | NestMovie";
+    if (elements.movieContent) elements.movieContent.hidden = true;
+    if (elements.notFoundPanel) elements.notFoundPanel.hidden = false;
+    if (elements.notFoundMessage && message) {
+        elements.notFoundMessage.textContent = message;
+    }
+    if (elements.backdrop) {
+        elements.backdrop.style.backgroundImage = "none";
+    }
+}
+
+function createInfoItem(label, value) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "info-item";
+
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+
+    const dd = document.createElement("dd");
+    dd.textContent = safeText(value);
+
+    wrapper.append(dt, dd);
+    return wrapper;
+}
+
+function renderCast(cast, resolveAsset) {
+    if (!elements.cast) return;
+    elements.cast.replaceChildren();
+
+    const list = Array.isArray(cast) ? cast : [];
+    if (!list.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "Cast information is not available yet.";
+        elements.cast.append(empty);
+        return;
+    }
+
+    list.forEach((person) => {
+        const card = document.createElement("article");
+        card.className = "cast-card";
+
+        const avatar = document.createElement("div");
+        avatar.className = "cast-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+
+        const photoSrc = resolveAsset(person?.photo || "");
+        if (photoSrc) {
+            const img = document.createElement("img");
+            img.src = photoSrc;
+            img.alt = person?.name ? `Portrait of ${person.name}` : "Cast member";
+            img.loading = "lazy";
+            img.addEventListener("error", () => {
+                avatar.replaceChildren();
+                avatar.textContent = getInitials(person?.name);
+            });
+            avatar.append(img);
+        } else {
+            avatar.textContent = getInitials(person?.name);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "cast-meta";
+
+        const name = document.createElement("strong");
+        name.textContent = safeText(person?.name);
+
+        const character = document.createElement("span");
+        character.textContent = safeText(person?.character || person?.role, "");
+
+        meta.append(name, character);
+        card.append(avatar, meta);
+        elements.cast.append(card);
+    });
+}
+
+async function setupWatchlistButton(movie, watchlistService, user) {
+    const btn = elements.watchlistBtn;
+    if (!btn) return;
+
+    if (!watchlistService) {
+        btn.hidden = true;
+        return;
+    }
+
+    btn.hidden = false;
+    const movieId = String(movie.id);
+
+    const updateLabel = async () => {
+        let saved = false;
+        try {
+            saved = Boolean(await watchlistService.isInWatchlist(movieId));
+        } catch {
+            saved = false;
+        }
+        btn.classList.toggle("button-in-watchlist", saved);
+        btn.classList.toggle("button-primary", !saved);
+        btn.setAttribute("aria-pressed", String(saved));
+        btn.textContent = saved ? "♥ In watchlist" : "♡ Add to watchlist";
+        return saved;
     };
 
-    const safeText = (value, fallback = "Not available") =>
-        value === undefined || value === null || value === ""
-            ? fallback
-            : String(value);
+    await updateLabel();
 
-    const cleanTitle = (title) =>
-        safeText(title, "Untitled movie").replace(/\n/g, " ");
-
-    function setText(element, value, fallback = "Not available") {
-        if (element) {
-            element.textContent = safeText(value, fallback);
-        }
-    }
-
-    // Accept either a YouTube video ID or a full YouTube URL.
-    function getYouTubeId(movie) {
-        const value = movie.trailerUrl || movie.trailerYoutubeId || "";
-
-        if (!value) return "";
-
-        // A plain YouTube video ID.
-        if (/^[a-zA-Z0-9_-]{11}$/.test(value)) {
-            return value;
+    btn.addEventListener("click", async () => {
+        if (!user?.id) {
+            const next = encodeURIComponent(window.location.href);
+            window.location.href = `login.html?next=${next}`;
+            return;
         }
 
         try {
-            const url = new URL(value);
-            let videoId = "";
-
-            if (url.hostname.includes("youtu.be")) {
-                videoId = url.pathname.slice(1);
-            } else if (url.hostname.includes("youtube.com")) {
-                videoId =
-                    url.searchParams.get("v") ||
-                    url.pathname.split("/").filter(Boolean).pop();
+            const currentlySaved = Boolean(await watchlistService.isInWatchlist(movieId));
+            if (currentlySaved) {
+                await watchlistService.removeFromWatchlist(movieId);
+            } else {
+                await watchlistService.addToWatchlist(movieId);
             }
-
-            return /^[a-zA-Z0-9_-]{11}$/.test(videoId)
-                ? videoId
-                : "";
-        } catch {
-            return "";
+            await updateLabel();
+        } catch (error) {
+            console.error("NestMovie watchlist toggle failed:", error);
         }
-    }
+    });
+}
 
-    function getPosterUrl(movie) {
-        return movie.posterUrl || movie.poster || "";
-    }
+function setupShareButton(movie) {
+    const btn = elements.shareBtn;
+    if (!btn) return;
 
-    function getBackdropUrl(movie) {
-        return movie.backdropUrl || movie.backdrop || "";
-    }
-
-    function createInfoItem(label, value) {
-        const wrapper = document.createElement("div");
-        wrapper.className = "info-item";
-
-        const term = document.createElement("dt");
-        const description = document.createElement("dd");
-
-        term.textContent = label;
-        description.textContent = safeText(value);
-
-        wrapper.append(term, description);
-        return wrapper;
-    }
-
-    function renderMovie(movie, allMovies) {
-        document.title = `${cleanTitle(movie.title)} | NestMovie`;
-
-        const backdropUrl = getBackdropUrl(movie);
-        const posterUrl = getPosterUrl(movie);
-
-        if (elements.backdrop) {
-            elements.backdrop.style.backgroundImage = backdropUrl
-                ? `url("${backdropUrl}")`
-                : "none";
-        }
-
-        if (elements.poster) {
-            elements.poster.src = posterUrl;
-            elements.poster.alt = `${cleanTitle(movie.title)} poster`;
-        }
-
-        setText(elements.title, cleanTitle(movie.title));
-        setText(elements.tagline, movie.tagline, "");
-        setText(elements.imdb, movie.imdbRating ? `${movie.imdbRating}/10` : "—");
-        setText(elements.votes, movie.imdbVotes ? `${movie.imdbVotes} votes` : "");
-        setText(elements.tomatoes,
-            movie.rottenTomatoesScore != null
-                ? `${movie.rottenTomatoesScore}%`
-                : "—"
-        );
-        setText(elements.metascore,
-            movie.metascore != null ? movie.metascore : "—"
-        );
-        setText(elements.synopsis, movie.synopsis);
-
-        if (elements.genres) {
-            elements.genres.replaceChildren();
-
-            (movie.genres || []).forEach((genre) => {
-                const chip = document.createElement("span");
-                chip.className = "genre-chip";
-                chip.textContent = genre;
-                elements.genres.append(chip);
-            });
-
-            if (movie.ageRating) {
-                const age = document.createElement("span");
-                age.className = "genre-chip";
-                age.textContent = movie.ageRating;
-                elements.genres.append(age);
-            }
-        }
-
-        if (elements.facts) {
-            elements.facts.replaceChildren();
-
-            [movie.releaseYear, movie.runtime, movie.country]
-                .filter(Boolean)
-                .forEach((fact) => {
-                    const span = document.createElement("span");
-                    span.textContent = fact;
-                    elements.facts.append(span);
-                });
-        }
-
-        if (elements.information) {
-            elements.information.replaceChildren();
-
-            [
-                ["Director", movie.director],
-                ["Writers", Array.isArray(movie.writers)
-                    ? movie.writers.join(", ")
-                    : movie.writers],
-                ["Release date", movie.releaseDate],
-                ["Runtime", movie.runtime],
-                ["Studio", movie.studio],
-                ["Country & language",
-                    [movie.country, movie.language].filter(Boolean).join(" · ")],
-                ["Box office", movie.boxOffice]
-            ].forEach(([label, value]) => {
-                elements.information.append(createInfoItem(label, value));
-            });
-        }
-
-        renderCast(movie.cast || []);
-        renderTrailerPreview(movie);
-        renderReviews(movie.reviews || []);
-        renderSimilarMovies(movie, allMovies);
-        bindTrailerButtons(movie);
-    }
-
-    function renderCast(cast) {
-        if (!elements.cast) return;
-
-        elements.cast.replaceChildren();
-
-        if (!cast.length) {
-            const empty = document.createElement("p");
-            empty.className = "empty-state";
-            empty.textContent = "Cast information is not available yet.";
-            elements.cast.append(empty);
-            return;
-        }
-
-        cast.forEach((person) => {
-            const card = document.createElement("article");
-            card.className = "cast-card";
-
-            const image = document.createElement("img");
-            image.src = person.photoUrl || "";
-            image.alt = person.name
-                ? `Portrait of ${person.name}`
-                : "Cast member";
-            image.loading = "lazy";
-
-            const text = document.createElement("div");
-            const name = document.createElement("strong");
-            const role = document.createElement("span");
-
-            name.textContent = safeText(person.name);
-            role.textContent = safeText(person.role);
-
-            text.append(name, role);
-            card.append(image, text);
-            elements.cast.append(card);
-        });
-    }
-
-    function youtubeEmbedUrl(videoId, autoplay = false) {
-        if (!videoId) return "";
-
-        return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0&modestbranding=1${autoplay ? "&autoplay=1" : ""}`;
-    }
-
-    function renderTrailerPreview(movie) {
-        if (!elements.trailer) return;
-
-        elements.trailer.replaceChildren();
-
-        const videoId = getYouTubeId(movie);
-
-        if (!videoId) {
-            elements.trailer.textContent =
-                "No trailer is available for this movie.";
-            return;
-        }
-
-        const frame = document.createElement("iframe");
-        frame.src = youtubeEmbedUrl(videoId);
-        frame.title = `${cleanTitle(movie.title)} trailer`;
-        frame.loading = "lazy";
-        frame.allow =
-            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-        frame.allowFullscreen = true;
-
-        elements.trailer.append(frame);
-    }
-
-    function bindTrailerButtons(movie) {
-        const videoId = getYouTubeId(movie);
-
-        const open = () => {
-            if (!videoId) {
-                alert("A trailer is not available for this movie yet.");
-                return;
-            }
-
-            if (!elements.dialog || !elements.dialogVideo) return;
-
-            elements.dialogTitle.textContent =
-                `${cleanTitle(movie.title)} — Trailer`;
-
-            elements.dialogVideo.replaceChildren();
-
-            const frame = document.createElement("iframe");
-            frame.src = youtubeEmbedUrl(videoId, true);
-            frame.title = `${cleanTitle(movie.title)} trailer`;
-            frame.allow =
-                "autoplay; encrypted-media; picture-in-picture";
-            frame.allowFullscreen = true;
-
-            elements.dialogVideo.append(frame);
-            elements.dialog.showModal();
+    btn.addEventListener("click", async () => {
+        const shareData = {
+            title: `${movie.title} | NestMovie`,
+            text: `Check out ${movie.title} on NestMovie`,
+            url: window.location.href
         };
 
-        $("#open-trailer")?.addEventListener("click", open);
-        $("#open-theater")?.addEventListener("click", open);
-    }
-
-    function renderReviews(reviews) {
-        if (!elements.reviews) return;
-
-        elements.reviews.replaceChildren();
-
-        if (!reviews.length) {
-            const empty = document.createElement("p");
-            empty.className = "empty-state";
-            empty.textContent = "No audience reviews have been added yet.";
-            elements.reviews.append(empty);
-            return;
-        }
-
-        reviews.forEach((review) => {
-            const card = document.createElement("article");
-            card.className = "review-card";
-
-            const top = document.createElement("div");
-            top.className = "review-top";
-
-            const author = document.createElement("div");
-            const name = document.createElement("span");
-            name.className = "review-author";
-            name.textContent = safeText(review.author, "Anonymous");
-
-            const date = document.createElement("span");
-            date.className = "review-date";
-            date.textContent = safeText(review.date, "");
-
-            author.append(name, date);
-
-            const score = document.createElement("span");
-            score.className = "review-score";
-            score.textContent = `★ ${safeText(review.rating, "—")}/10`;
-
-            const body = document.createElement("p");
-            body.textContent = safeText(review.content);
-
-            top.append(author, score);
-            card.append(top, body);
-            elements.reviews.append(card);
-        });
-    }
-
-    function renderSimilarMovies(currentMovie, movies) {
-        if (!elements.similar) return;
-
-        const currentGenres = currentMovie.genres || [];
-
-        const recommendations = movies
-            .filter((movie) => movie.id !== currentMovie.id)
-            .map((movie) => ({
-                movie,
-                overlap: (movie.genres || []).filter(
-                    (genre) => currentGenres.includes(genre)
-                ).length
-            }))
-            .filter((item) => item.overlap > 0)
-            .sort((a, b) => b.overlap - a.overlap)
-            .slice(0, 5);
-
-        elements.similar.replaceChildren();
-
-        if (!recommendations.length) {
-            const empty = document.createElement("p");
-            empty.className = "empty-state";
-            empty.textContent = "No similar movies found.";
-            elements.similar.append(empty);
-            return;
-        }
-
-        recommendations.forEach(({ movie }) => {
-            const link = document.createElement("a");
-            link.className = "similar-card";
-            link.href = `movie.html?id=${encodeURIComponent(movie.id)}`;
-
-            const image = document.createElement("img");
-            image.src = getPosterUrl(movie);
-            image.alt = `${cleanTitle(movie.title)} poster`;
-            image.loading = "lazy";
-
-            const details = document.createElement("div");
-
-            const title = document.createElement("strong");
-            title.textContent = cleanTitle(movie.title);
-
-            const year = document.createElement("span");
-            year.textContent = safeText(movie.releaseYear, "");
-
-            details.append(title, year);
-            link.append(image, details);
-            elements.similar.append(link);
-        });
-    }
-
-    async function loadMovies() {
-        try {
-            const response = await fetch("../data/movies.json");
-
-            if (!response.ok) {
-                throw new Error(`Could not load movies.json (${response.status})`);
-            }
-
-            const payload = await response.json();
-            const movies = Array.isArray(payload)
-                ? payload
-                : (payload.movies || payload.data || []);
-
-            if (!movies.length) {
-                throw new Error("The movie data file is empty or has an unsupported structure.");
-            }
-
-            const selected = requestedId
-                ? movies.find((movie) => String(movie.id) === requestedId)
-                : movies[0];
-
-            if (!selected) {
-                setText(elements.title, "Movie not found");
-                setText(
-                    elements.synopsis,
-                    "The requested movie could not be found. Return to Discover and select another movie."
-                );
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
                 return;
+            } catch (error) {
+                if (error?.name === "AbortError") return;
             }
-
-            renderMovie(selected, movies);
-        } catch (error) {
-            console.error("NestMovie details page:", error);
-            setText(elements.title, "Unable to load movie");
-            setText(
-                elements.synopsis,
-                "Check that data/movies.json exists, contains movie records, and that you opened the project through a local server."
-            );
         }
-    }
 
-    $("#close-trailer")?.addEventListener("click", () => {
-        elements.dialog?.close();
-        elements.dialogVideo?.replaceChildren();
-    });
-
-    elements.dialog?.addEventListener("close", () => {
-        elements.dialogVideo?.replaceChildren();
-    });
-
-    $("#share-movie")?.addEventListener("click", async () => {
         try {
             await navigator.clipboard.writeText(window.location.href);
-            $("#share-movie").textContent = "✓ Link copied";
+            btn.textContent = "✓ Link copied";
+            window.setTimeout(() => {
+                btn.textContent = "↗ Share movie";
+            }, 2200);
         } catch {
-            $("#share-movie").textContent = "Copy unavailable";
+            btn.textContent = "Copy unavailable";
         }
     });
+}
 
-    loadMovies();
-})();
+function renderMovie(movie, allMovies, deps, user) {
+    const { resolveAsset, watchlistService, movieCard } = deps;
+    const title = safeText(movie.title, "Untitled movie");
+    const year = deriveYear(movie.releaseDate);
+    const runtimeLabel = formatRuntime(movie.runtime);
+    const countriesLabel = formatCountries(movie);
+    const posterSrc = resolveAsset(movie.poster);
+    const backdropSrc = resolveAsset(movie.backdrop);
+
+    document.title = `${title} | NestMovie`;
+    if (elements.notFoundPanel) elements.notFoundPanel.hidden = true;
+    if (elements.movieContent) elements.movieContent.hidden = false;
+
+    if (elements.backdrop) {
+        elements.backdrop.style.backgroundImage = backdropSrc
+            ? `url("${backdropSrc}"), url("${BACKDROP_FALLBACK_DATA_URI}")`
+            : `url("${BACKDROP_FALLBACK_DATA_URI}")`;
+    }
+
+    if (elements.poster) {
+        elements.poster.src = posterSrc || POSTER_FALLBACK_DATA_URI;
+        elements.poster.alt = `${title} poster`;
+        elements.poster.onerror = () => {
+            if (elements.poster.src !== POSTER_FALLBACK_DATA_URI) {
+                elements.poster.src = POSTER_FALLBACK_DATA_URI;
+            }
+        };
+    }
+
+    if (elements.title) {
+        elements.title.textContent = title;
+    }
+
+    if (elements.genres) {
+        elements.genres.replaceChildren();
+        (Array.isArray(movie.genres) ? movie.genres : []).forEach((genre) => {
+            const chip = document.createElement("span");
+            chip.className = "genre-chip";
+            chip.textContent = genre;
+            elements.genres.append(chip);
+        });
+    }
+
+    if (elements.facts) {
+        elements.facts.replaceChildren();
+        [year, runtimeLabel, countriesLabel, movie.language]
+            .filter(Boolean)
+            .forEach((value) => {
+                const span = document.createElement("span");
+                span.textContent = value;
+                elements.facts.append(span);
+            });
+    }
+
+    if (elements.rating) {
+        const numericRating = Number(movie.rating);
+        elements.rating.textContent = Number.isFinite(numericRating)
+            ? `${numericRating.toFixed(1)}/10`
+            : "—";
+    }
+
+    if (elements.synopsis) {
+        elements.synopsis.textContent = safeText(movie.synopsis);
+    }
+
+    if (elements.information) {
+        elements.information.replaceChildren();
+        [
+            ["Director", movie.director],
+            ["Release date", movie.releaseDate],
+            ["Runtime", runtimeLabel],
+            ["Country", countriesLabel],
+            ["Language", movie.language],
+            ["Genres", Array.isArray(movie.genres) ? movie.genres.join(", ") : ""]
+        ].forEach(([label, value]) => {
+            elements.information.append(createInfoItem(label, value));
+        });
+    }
+
+    renderCast(movie.cast, resolveAsset);
+
+    renderGallery({
+        movie,
+        containerEl: elements.gallery,
+        dialogEl: elements.galleryDialog,
+        resolveAsset
+    });
+
+    setupTrailer({
+        movie,
+        previewEl: elements.trailerPreview,
+        youtubeLinkEl: elements.youtubeLink,
+        openButtons: [elements.openTrailerBtn, elements.openTheaterBtn],
+        dialogEl: elements.trailerDialog
+    });
+
+    renderRatingWidget({
+        movieId: movie.id,
+        containerEl: elements.ratingStars,
+        statusEl: elements.ratingStatus,
+        user
+    });
+
+    setupWatchlistButton(movie, watchlistService, user);
+    setupShareButton(movie);
+
+    renderSimilarMovies({
+        currentMovie: movie,
+        allMovies,
+        containerEl: elements.similar,
+        resolveAsset,
+        movieCard
+    });
+}
+
+async function init() {
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = (params.get("id") || "").trim();
+
+    if (!requestedId) {
+        showNotFound("No movie ID was provided in the URL. Return to Discover and select a movie.");
+        return;
+    }
+
+    const deps = await loadDetailsDeps();
+    const [allMovies, user] = await Promise.all([
+        deps.getAllMovies(),
+        deps.getCurrentUser()
+    ]);
+
+    if (!allMovies.length) {
+        showNotFound("Could not load movie data. Make sure you opened the site through a local server.");
+        return;
+    }
+
+    const movie = await deps.getMovieById(requestedId, allMovies);
+    if (!movie) {
+        showNotFound(`We could not find a movie with ID "${requestedId}".`);
+        return;
+    }
+
+    renderMovie(movie, allMovies, deps, user);
+}
+
+init().catch((error) => {
+    console.error("NestMovie details page failed to initialize:", error);
+    showNotFound("Something went wrong while loading this movie.");
+});

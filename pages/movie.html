@@ -2,19 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.    <meta name="description" content="Explore movie details, cast, ratings and official trailers on NestMovie.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore movie details, cast, ratings and official trailers on NestMovie.">
     <meta name="theme-color" content="#0b0e14">
     <title>Movie Details | NestMovie</title>
- 
-    <!-- Shared navigation styles -->
+
+    
     <link rel="stylesheet" href="../css/components/navbar.css">
+    <link rel="stylesheet" href="../css/components/modal.css">
     <link rel="stylesheet" href="../css/pages/movie-details.css">
 
-    <!-- Movie Details page controller -->
-    <script src="../js/pages/movie-details.js" defer></script>
+    <!-- Movie Details page controller (single ES module entry) -->
+    <script type="module" src="../js/pages/movie-details.js"></script>
 </head>
 
-<body>
+<body class="movie-details-page">
     <a class="skip-link" href="#main-content">Skip to movie details</a>
 
     <header class="site-navbar">
@@ -58,163 +60,183 @@
         </div>
     </header>
 
-    <main id="main-content">
-                           
+    <main id="main-content" class="movie-details-main">
         <section class="backdrop" id="movie-backdrop" aria-label="Movie backdrop">
             <div class="backdrop-shade"></div>
             <a class="back-link" href="discover.html">← Back to discovery</a>
         </section>
 
         <div class="details-container">
-            <section class="movie-heading" aria-labelledby="movie-title">
-                <div class="poster-panel">
-                    <img
-                        id="movie-poster"
-                        class="poster"
-                        src=""
-                        alt="Selected movie poster"
-                        loading="eager"
-                    >
-                    <button class="button button-primary trailer-button" id="open-trailer" type="button">
-                        <span aria-hidden="true">▶</span>
-                        Watch official trailer
-                    </button>
-                </div>
+            <section class="state-panel" id="not-found-panel" hidden aria-live="polite">
+                <h1>Movie not found</h1>
+                <p id="not-found-message">
+                    The requested movie could not be found. Return to Discover to choose another title.
+                </p>
+                <a class="button button-primary" href="discover.html">Back to discovery</a>
+            </section>
 
-                <div class="movie-summary">
-                    <div class="genre-list" id="movie-genres" aria-label="Movie genres"></div>
-                    <p class="eyebrow" id="movie-tagline"></p>
-                    <h1 id="movie-title">Loading movie...</h1>
-
-                    <div class="quick-facts" id="quick-facts" aria-label="Quick movie facts"></div>
-
-                    <div class="score-grid" id="score-grid" aria-label="Movie scores">
-                        <article class="score-card">
-                            <span class="score-label">IMDb score</span>
-                            <strong id="imdb-score">—</strong>
-                            <small id="imdb-votes"></small>
-                        </article>
-                        <article class="score-card">
-                            <span class="score-label">Rotten Tomatoes</span>
-                            <strong id="tomato-score">—</strong>
-                            <small>Tomatometer</small>
-                        </article>
-                        <article class="score-card">
-                            <span class="score-label">Metascore</span>
-                            <strong id="metascore">—</strong>
-                            <small>Metacritic</small>
-                        </article>
-                    </div>
-
-                    <div class="synopsis-block">
-                        <h2 class="subheading">Synopsis</h2>
-                        <p class="synopsis" id="movie-synopsis">
-                            Movie information will appear here.
-                        </p>
-                    </div>
-
-                    <div class="movie-actions">
-                        <button class="button button-outline" id="share-movie" type="button">
-                            ↗ Share movie.
+            <div id="movie-content">
+                <section class="movie-heading" aria-labelledby="movie-title">
+                    <div class="poster-panel">
+                        <img
+                            id="movie-poster"
+                            class="poster"
+                            src=""
+                            alt="Selected movie poster"
+                            loading="eager"
+                        >
+                        <button class="button button-primary trailer-button" id="open-trailer" type="button">
+                            <span aria-hidden="true">▶</span>
+                            Watch trailer
                         </button>
                     </div>
-                </div>
-            </section>
 
-            <section class="content-section" aria-labelledby="movie-info-heading">
-                <div class="section-heading">
-                    <div>
-                        <p class="section-kicker">THE DETAILS</p>
-                        <h2 id="movie-info-heading">Movie information</h2>
+                    <div class="movie-summary">
+                        <div class="genre-list" id="movie-genres" aria-label="Movie genres"></div>
+                        <h1 id="movie-title">Loading movie...</h1>
+
+                        <div class="quick-facts" id="quick-facts" aria-label="Quick movie facts"></div>
+
+                        <div class="ratings-bar">
+                            <div class="score-pill" aria-label="Average movie rating">
+                                <span class="score-label">Rating</span>
+                                <strong id="movie-rating">—</strong>
+                            </div>
+
+                            <div class="user-rating-box" aria-labelledby="user-rating-label">
+                                <span class="score-label" id="user-rating-label">Your rating</span>
+                                <div class="rating-stars" id="rating-stars" role="group" aria-label="Rate this movie from 1 to 5 stars"></div>
+                                <small class="rating-status" id="rating-status"></small>
+                            </div>
+                        </div>
+
+                        <div class="synopsis-block">
+                            <h2 class="subheading">Synopsis</h2>
+                            <p class="synopsis" id="movie-synopsis">
+                                Movie information will appear here.
+                            </p>
+                        </div>
+
+                        <div class="movie-actions">
+                            <button class="button button-primary" id="watchlist-button" type="button" hidden>
+                                ♡ Add to watchlist
+                            </button>
+                            <button class="button button-outline" id="share-movie" type="button">
+                                ↗ Share movie
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <dl class="info-grid" id="movie-information"></dl>
-            </section>
+                </section>
 
-            <section class="content-section" aria-labelledby="cast-heading">
-                <div class="section-heading">
-                    <div>
-                        <p class="section-kicker">THE PEOPLE BEHIND THE STORY</p>
-                        <h2 id="cast-heading">Top cast</h2>
+                <section class="content-section" aria-labelledby="movie-info-heading">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">THE DETAILS</p>
+                            <h2 id="movie-info-heading">Movie information</h2>
+                        </div>
                     </div>
-                </div>
-                <div class="cast-grid" id="cast-list">
-                    <p class="empty-state">Cast information is loading...</p>
-                </div>
-            </section>
+                    <dl class="info-grid" id="movie-information"></dl>
+                </section>
 
-            <section class="content-section trailer-section" aria-labelledby="trailer-heading">
-                <div class="section-heading">
-                    <div>
-                        <p class="section-kicker">WATCH A PREVIEW</p>
-                        <h2 id="trailer-heading">Official trailer</h2>
+                <section class="content-section" aria-labelledby="cast-heading">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">THE PEOPLE BEHIND THE STORY</p>
+                            <h2 id="cast-heading">Top cast</h2>
+                        </div>
                     </div>
-                    <button class="text-button" id="open-theater" type="button">
-                        Open fullscreen theater ↗
-                    </button>
-                </div>
-
-                <!-- movie-details.js inserts the YouTube iframe here using trailerYoutubeId -->
-                <div class="trailer-frame" id="trailer-preview" aria-live="polite">
-                    <p>The official trailer will appear here when available.</p>
-                </div>
-                <p class="trailer-note">
-                    Trailer videos are provided through YouTube. Playback may depend on
-                    the video's availability and embedding permissions.
-                </p>
-            </section>
-
-            <section class="content-section" aria-labelledby="reviews-heading">
-                <div class="section-heading">
-                    <div>
-                        <p class="section-kicker">WHAT VIEWERS THINK</p>
-                        <h2 id="reviews-heading">Audience reviews</h2>
+                    <div class="cast-grid" id="cast-list">
+                        <p class="empty-state">Cast information is loading...</p>
                     </div>
-                </div>
-                <div class="reviews-list" id="reviews-list">
-                    <p class="empty-state">Reviews are loading...</p>
-                </div>
-            </section>
+                </section>
 
-            <section class="content-section" aria-labelledby="similar-heading">
-                <div class="section-heading">
-                    <div>
-                        <p class="section-kicker">KEEP EXPLORING</p>
-                        <h2 id="similar-heading">You might also like</h2>
+                <section class="content-section" id="gallery-section" aria-labelledby="gallery-heading">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">STILLS &amp; POSTERS</p>
+                            <h2 id="gallery-heading">Gallery</h2>
+                        </div>
                     </div>
-                </div>
-                <div class="similar-grid" id="similar-movies">
-                    <p class="empty-state">Finding similar movies...</p>
-                </div>
-            </section>
+                    <div class="gallery-grid" id="movie-gallery"></div>
+                </section>
+
+                <section class="content-section trailer-section" aria-labelledby="trailer-heading">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">WATCH A PREVIEW</p>
+                            <h2 id="trailer-heading">Official trailer</h2>
+                        </div>
+                        <div class="trailer-controls">
+                            <a
+                                class="text-button"
+                                id="watch-on-youtube"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                hidden
+                            >
+                                Watch on YouTube ↗
+                            </a>
+                            <button class="text-button" id="open-theater" type="button">
+                                Open modal ↗
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="trailer-frame" id="trailer-preview" aria-live="polite">
+                        <p>The official trailer will appear here when available.</p>
+                    </div>
+                    <p class="trailer-note">
+                        Trailer videos are served via youtube-nocookie.com. Playback depends on
+                        the video's availability and embedding permissions.
+                    </p>
+                </section>
+
+                <section class="content-section" aria-labelledby="similar-heading">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">KEEP EXPLORING</p>
+                            <h2 id="similar-heading">Similar movies</h2>
+                        </div>
+                    </div>
+                    <div class="similar-grid" id="similar-movies">
+                        <p class="empty-state">Finding similar movies...</p>
+                    </div>
+                </section>
+            </div>
         </div>
     </main>
 
-    <dialog class="trailer-dialog" id="trailer-dialog" aria-labelledby="trailer-dialog-title">
-        <div class="dialog-header">
+    <dialog class="nm-modal" id="trailer-dialog" aria-labelledby="trailer-dialog-title">
+        <div class="nm-modal__header">
             <div>
-                <p class="section-kicker">NESTMOVIE THEATER</p>
-                <h2 id="trailer-dialog-title">Movie trailer</h2>
+                <p class="nm-modal__kicker">NESTMOVIE THEATER</p>
+                <h2 class="nm-modal__title" id="trailer-dialog-title" data-modal-title>Movie trailer</h2>
             </div>
-            <button class="icon-button" id="close-trailer" type="button" aria-label="Close trailer">
+            <button class="nm-modal__close" type="button" data-modal-close aria-label="Close trailer">
                 ✕
             </button>
         </div>
-        <div class="dialog-video" id="dialog-video"></div>
+        <div class="nm-modal__body nm-modal__body--video" data-modal-body></div>
+    </dialog>
+
+    <dialog class="nm-modal" id="gallery-dialog" aria-labelledby="gallery-dialog-title">
+        <div class="nm-modal__header">
+            <div>
+                <p class="nm-modal__kicker">GALLERY</p>
+                <h2 class="nm-modal__title" id="gallery-dialog-title" data-modal-title>Movie still</h2>
+            </div>
+            <button class="nm-modal__close" type="button" data-modal-close aria-label="Close image">
+                ✕
+            </button>
+        </div>
+        <div class="nm-modal__body nm-modal__body--image" data-modal-body></div>
     </dialog>
 
     <footer class="site-footer">
         <a href="../index.html" class="footer-brand">NESTMOVIE</a>
         <p>Discover your next favorite movie.</p>
         <small>© 2026 NestMovie. All rights reserved.</small>
-</dialog>
-
-    <footer class="site-footer">
-        <p>© 2026 NestMovie. Discover your next favorite movie.</p>
-ialog>
-
-    <footer class="site-footer">
-        <p>© 2026 NestMovie. Discover your next favorite movie.</p>
     </footer>
 </body>
 </html>
