@@ -219,7 +219,6 @@ footer {
     }
 }
 
-
 /* ===== Login Page: Remember Me and Forgot Password ===== */
 
 form > div:has(input[type="checkbox"]) {
@@ -253,7 +252,6 @@ form > div:has(input[type="checkbox"]) a:hover {
     text-decoration: underline;
 }
 
-
 /* ===== Logout Page ===== */
 
 main section button {
@@ -273,27 +271,82 @@ main section > a:hover {
     color: #facc15;
 }
 
-
 /* ===== Form Validation Styling ===== */
 
-/* Highlight invalid fields */
 input:invalid:not(:placeholder-shown) {
     border-color: #ef4444;
 }
 
-/* Highlight valid fields */
 input:valid:not(:placeholder-shown) {
     border-color: #22c55e;
 }
 
-/* Highlight fields when focused */
 input:focus {
     outline: none;
     border-color: #facc15;
     box-shadow: 0 0 5px rgba(250, 204, 21, 0.3);
 }
 
-/* Highlight required fields */
 input:required {
     background-color: #080d1b;
+}
+
+/* ===== Password Visibility Toggle ===== */
+
+/* Password input wrapper */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 0;
+}
+
+/* Password input */
+.password-wrapper input {
+    width: 100%;
+    padding: 13px 48px 13px 13px;
+    box-sizing: border-box;
+}
+
+/* Eye icon button */
+.password-wrapper .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    width: auto;
+    min-width: 0;
+    height: auto;
+
+    padding: 5px;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: #aab4c8;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    font-size: 18px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+/* Eye icon hover */
+.password-wrapper .password-toggle:hover {
+    background: transparent;
+    color: #facc15;
+    box-shadow: none;
+}
+
+/* Keyboard focus */
+.password-wrapper .password-toggle:focus-visible {
+    outline: 2px solid #facc15;
+    outline-offset: 2px;
 }

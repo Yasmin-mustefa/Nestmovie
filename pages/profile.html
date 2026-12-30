@@ -16,68 +16,71 @@
 
 <body>
 
-<!-- Shared Header and Navigation -->
-<header class="site-navbar">
+    <!-- Shared Header and Navigation -->
+    <header class="site-navbar">
 
-    <a href="../index.html" class="navbar__brand">
-        <span class="navbar__badge">NEST</span>
-        <span class="navbar__brand-text">MOVIE</span>
-    </a>
-
-    <nav class="navbar__links" aria-label="Main navigation">
-
-        <a href="discover.html">New Movie</a>
-
-        <div class="navbar__dropdown">
-            <button class="navbar__dropbtn" type="button">
-                Genre <span>⌄</span>
-            </button>
-
-            <div class="navbar__dropdown-menu">
-                <a href="search.html">Sci-Fi</a>
-                <a href="search.html">Action</a>
-                <a href="search.html">Adventure</a>
-                <a href="search.html">Drama</a>
-                <a href="search.html">Thriller</a>
-                <a href="search.html">Animation</a>
-                <a href="search.html">Comedy</a>
-                <a href="search.html" class="dropdown-all">All Genres →</a>
-            </div>
-        </div>
-
-        <div class="navbar__dropdown">
-            <button class="navbar__dropbtn" type="button">
-                Country <span>⌄</span>
-            </button>
-
-            <div class="navbar__dropdown-menu">
-                <a href="search.html">United States</a>
-                <a href="search.html">United Kingdom</a>
-                <a href="search.html">South Korea</a>
-                <a href="search.html">Japan</a>
-                <a href="search.html">France</a>
-            </div>
-        </div>
-
-        <a href="search.html">Movie</a>
-        <a href="search.html">TV Series</a>
-        <a href="search.html" class="navbar__search"
-           aria-label="Search movies">⌕</a>
-
-    </nav>
-
-    <div class="navbar__actions">
-
-        <a href="watchlist.html" class="navbar__watchlist">
-            ♡ Watchlist
+        <a href="../index.html" class="navbar__brand">
+            <span class="navbar__badge">NEST</span>
+            <span class="navbar__brand-text">MOVIE</span>
         </a>
 
-        <a href="profile.html">My Profile</a>
-        <a href="logout.html">Logout</a>
+        <nav class="navbar__links" aria-label="Main navigation">
 
-    </div>
+            <a href="discover.html">New Movie</a>
 
-</header>
+            <!-- Genre Dropdown -->
+            <div class="navbar__dropdown">
+                <button class="navbar__dropbtn" type="button">
+                    Genre <span>⌄</span>
+                </button>
+
+                <div class="navbar__dropdown-menu">
+                    <a href="search.html">Sci-Fi</a>
+                    <a href="search.html">Action</a>
+                    <a href="search.html">Adventure</a>
+                    <a href="search.html">Drama</a>
+                    <a href="search.html">Thriller</a>
+                    <a href="search.html">Animation</a>
+                    <a href="search.html">Comedy</a>
+                    <a href="search.html" class="dropdown-all">All Genres →</a>
+                </div>
+            </div>
+
+            <!-- Country Dropdown -->
+            <div class="navbar__dropdown">
+                <button class="navbar__dropbtn" type="button">
+                    Country <span>⌄</span>
+                </button>
+
+                <div class="navbar__dropdown-menu">
+                    <a href="search.html">United States</a>
+                    <a href="search.html">United Kingdom</a>
+                    <a href="search.html">South Korea</a>
+                    <a href="search.html">Japan</a>
+                    <a href="search.html">France</a>
+                </div>
+            </div>
+
+            <a href="search.html">Movie</a>
+            <a href="search.html">TV Series</a>
+
+            <a href="search.html" class="navbar__search"
+               aria-label="Search movies">⌕</a>
+
+        </nav>
+
+        <div class="navbar__actions">
+
+            <a href="watchlist.html" class="navbar__watchlist">
+                ♡ Watchlist
+            </a>
+
+            <a href="profile.html">My Profile</a>
+            <a href="logout.html">Logout</a>
+
+        </div>
+
+    </header>
 
     <main class="profile-container">
 
@@ -107,7 +110,7 @@
         <section class="personal-info">
             <h2>Personal Information</h2>
 
-            <form action="#" method="post">
+            <form id="personal-info-form"></form>
 
                 <div>
                     <label for="fullname">Full Name:</label>
@@ -146,7 +149,7 @@
             <h2>Favorite Movie Genres</h2>
             <p>Select the genres you enjoy watching.</p>
 
-            <form action="#" method="post">
+            <form id="genres-form">
 
                 <label>
                     <input type="checkbox" name="genres" value="action">
@@ -212,22 +215,13 @@
 
             </form>
         </section>
-<<<<<<< HEAD
-        
-<!-- User Preferences -->
-
-<section class="user-preferences">
-    <h2>User Preferences</h2>
-    <p>Customize your NestMovie experience.</p>
-=======
 
         <!-- User Preferences -->
         <section class="user-preferences">
             <h2>User Preferences</h2>
             <p>Customize your NestMovie experience.</p>
->>>>>>> main
 
-            <form action="#" method="post">
+            <form id="preferences-form">
 
                 <div>
                     <label for="language">Preferred Language:</label>
@@ -253,13 +247,15 @@
             </form>
         </section>
 
-
     </main>
 
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 NestMovie. Find your next watch.</p>
     </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/pages/profile.js" defer></script>
 
 </body>
 </html>
