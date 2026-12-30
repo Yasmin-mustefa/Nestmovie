@@ -98,8 +98,11 @@
             required>
     </div>
 
-    <div>
-        <label for="password">Password:</label>
+    
+<div>
+    <label for="password">Password:</label>
+
+    <div class="password-wrapper">
         <input
             type="password"
             id="password"
@@ -108,7 +111,17 @@
             autocomplete="current-password"
             minlength="8"
             required>
+
+      <button
+    type="button"
+    id="toggle-password"
+    class="password-toggle"
+    aria-label="Show password"
+    title="Show password">
+    👁️
+</button>
     </div>
+</div>
 
     <button type="submit">Log In</button>
 
@@ -129,6 +142,6 @@
   <footer>
     <p>Nestmovie — find your next watch.</p>
   </footer>
-
+<script type="module" src="../js/pages/login.js"></script>
 </body>
 </html>

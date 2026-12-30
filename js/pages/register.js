@@ -1,5 +1,13 @@
 
-// Select the registration form and its input fields
+import {
+    usernameRegex,
+    emailRegex,
+    passwordRegex,
+    showError,
+    clearError
+} from "../utils/validation.js";
+
+// Registration form and input fields
 const registerForm = document.querySelector("form");
 
 const fullname = document.getElementById("fullname");
@@ -8,43 +16,12 @@ const email = document.getElementById("email");
 const password = document.getElementById("password");
 const confirmPassword = document.getElementById("confirm-password");
 
-// Regular expressions
-const usernameRegex = /^[A-Za-z0-9_]{3,20}$/;
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
-
-// Display an error message below an input
-function showError(input, message) {
-    let error = input.parentElement.querySelector(".error-message");
-
-    if (!error) {
-        error = document.createElement("small");
-        error.className = "error-message";
-        input.parentElement.appendChild(error);
-    }
-
-    error.textContent = message;
-    input.classList.add("invalid");
-}
-
-// Remove an error message
-function clearError(input) {
-    const error = input.parentElement.querySelector(".error-message");
-
-    if (error) {
-        error.remove();
-    }
-
-    input.classList.remove("invalid");
-}
-
-// Validate registration form when submitted
+// Registration form validation
 registerForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
     let isValid = true;
 
-    // Full name validation
     if (fullname.value.trim().length < 3) {
         showError(fullname, "Full name must contain at least 3 characters.");
         isValid = false;
@@ -52,15 +29,16 @@ registerForm.addEventListener("submit", function (event) {
         clearError(fullname);
     }
 
-    // Username validation
     if (!usernameRegex.test(username.value.trim())) {
-        showError(username, "Username must be 3–20 characters and contain only letters, numbers, or underscores.");
+        showError(
+            username,
+            "Username must be 3–20 characters and contain only letters, numbers, or underscores."
+        );
         isValid = false;
     } else {
         clearError(username);
     }
 
-    // Email validation
     if (!emailRegex.test(email.value.trim())) {
         showError(email, "Please enter a valid email address.");
         isValid = false;
@@ -68,15 +46,16 @@ registerForm.addEventListener("submit", function (event) {
         clearError(email);
     }
 
-    // Password validation
     if (!passwordRegex.test(password.value)) {
-        showError(password, "Password must be at least 8 characters and contain a letter and a number.");
+        showError(
+            password,
+            "Password must be at least 8 characters and contain a letter and a number."
+        );
         isValid = false;
     } else {
         clearError(password);
     }
 
-    // Confirm password validation
     if (confirmPassword.value !== password.value) {
         showError(confirmPassword, "Passwords do not match.");
         isValid = false;
@@ -84,8 +63,44 @@ registerForm.addEventListener("submit", function (event) {
         clearError(confirmPassword);
     }
 
-    // If every field is valid
     if (isValid) {
-        alert("Registration form is valid!");
+        const user = {
+            fullname: fullname.value.trim(),
+            username: username.value.trim(),
+            email: email.value.trim(),
+            password: password.value,
+            favoriteGenres: Array.from(
+                document.querySelectorAll('input[name="genres"]:checked')
+            ).map(genre => genre.value)
+        };
+
+        localStorage.setItem("registeredUser", JSON.stringify(user));
+
+        alert("Registration successful!");
     }
 });
+
+// Password visibility toggles
+const togglePassword = document.getElementById("toggle-password");
+const toggleConfirmPassword = document.getElementById(
+    "toggle-confirm-password"
+);
+
+function setupPasswordToggle(input, button) {
+    button.addEventListener("click", function () {
+        if (input.type === "password") {
+            input.type = "text";
+            button.textContent = "🙈";
+            button.setAttribute("aria-label", "Hide password");
+            button.setAttribute("title", "Hide password");
+        } else {
+            input.type = "password";
+            button.textContent = "👁️";
+            button.setAttribute("aria-label", "Show password");
+            button.setAttribute("title", "Show password");
+        }
+    });
+}
+
+setupPasswordToggle(password, togglePassword);
+setupPasswordToggle(confirmPassword, toggleConfirmPassword);

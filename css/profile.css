@@ -300,3 +300,53 @@ select:focus-visible {
 .user-preferences button {
     margin-top: 10px;
 }
+
+
+/* ===== Light Mode ===== */
+
+body.light-mode {
+    background-color: #f4f6fb;
+    color: #172033;
+}
+
+body.light-mode header,
+body.light-mode footer {
+    background-color: #ffffff;
+    color: #172033;
+    border-color: #dce2ec;
+}
+
+body.light-mode .profile-container section {
+    background-color: #ffffff;
+    border-color: #dce2ec;
+}
+
+body.light-mode .profile-container h1,
+body.light-mode .profile-container h2 {
+    color: #b88600;
+}
+
+body.light-mode .profile-container input:not([type="checkbox"]):not([type="file"]),
+body.light-mode .profile-container select {
+    background-color: #f4f6fb;
+    color: #172033;
+    border-color: #cbd3e1;
+}
+
+body.light-mode .favorite-genres label {
+    background-color: #edf1f8;
+    color: #172033;
+    border-color: #cbd3e1;
+}
+
+body.light-mode .user-preferences label {
+    color: #172033;
+}
+
+body.light-mode .user-preferences p {
+    color: #596579;
+}
+
+body.light-mode nav a {
+    color: #172033;
+}
