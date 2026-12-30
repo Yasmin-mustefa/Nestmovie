@@ -1,0 +1,688 @@
+[
+  {
+    "id": "m001",
+    "slug": "inception",
+    "title": "Inception",
+    "releaseDate": "2010-07-16",
+    "genres": ["Action", "Sci-Fi", "Thriller"],
+    "rating": 8.8,
+    "language": "English",
+    "countries": ["United States", "United Kingdom"],
+    "runtime": 148,
+    "director": "Christopher Nolan",
+    "poster": "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+    "backdrop": "https://i.ytimg.com/vi/YoHD9XEInc0/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/YoHD9XEInc0",
+    "synopsis": "Dom Cobb is a skilled thief who steals secrets from deep within the subconscious during the dream state. Offered a chance at redemption, he must assemble a team to pull off the reverse task: planting an idea in a target's mind.",
+    "cast": [
+      { "name": "Leonardo DiCaprio", "character": "Dom Cobb" },
+      { "name": "Joseph Gordon-Levitt", "character": "Arthur" },
+      { "name": "Elliot Page", "character": "Ariadne" },
+      { "name": "Tom Hardy", "character": "Eames" },
+      { "name": "Ken Watanabe", "character": "Saito" },
+      { "name": "Marion Cotillard", "character": "Mal" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/YoHD9XEInc0/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": true
+  },
+  {
+    "id": "m002",
+    "slug": "the-dark-knight",
+    "title": "The Dark Knight",
+    "releaseDate": "2008-07-18",
+    "genres": ["Action", "Crime", "Drama", "Thriller"],
+    "rating": 9.0,
+    "language": "English",
+    "countries": ["United States", "United Kingdom"],
+    "runtime": 152,
+    "director": "Christopher Nolan",
+    "poster": "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "backdrop": "https://i.ytimg.com/vi/EXeTwQWrcwY/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/EXeTwQWrcwY",
+    "synopsis": "When a menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+    "cast": [
+      { "name": "Christian Bale", "character": "Bruce Wayne / Batman" },
+      { "name": "Heath Ledger", "character": "Joker" },
+      { "name": "Aaron Eckhart", "character": "Harvey Dent" },
+      { "name": "Michael Caine", "character": "Alfred Pennyworth" },
+      { "name": "Maggie Gyllenhaal", "character": "Rachel Dawes" },
+      { "name": "Gary Oldman", "character": "James Gordon" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/EXeTwQWrcwY/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": true
+  },
+  {
+    "id": "m003",
+    "slug": "spirited-away",
+    "title": "Spirited Away",
+    "releaseDate": "2001-07-20",
+    "genres": ["Animation", "Adventure", "Fantasy"],
+    "rating": 8.6,
+    "language": "Japanese",
+    "countries": ["Japan"],
+    "runtime": 125,
+    "director": "Hayao Miyazaki",
+    "poster": "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
+    "backdrop": "https://i.ytimg.com/vi/ByXuk9QqQkk/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/ByXuk9QqQkk",
+    "synopsis": "During her family's move to the suburbs, a sullen ten-year-old girl wanders into a world ruled by gods, witches, and spirits, where humans are changed into beasts and she must work in a bathhouse to free her parents.",
+    "cast": [
+      { "name": "Rumi Hiiragi", "character": "Chihiro Ogino (voice)" },
+      { "name": "Miyu Irino", "character": "Haku (voice)" },
+      { "name": "Mari Natsuki", "character": "Yubaba / Zeniba (voice)" },
+      { "name": "Takashi Naito", "character": "Akio Ogino (voice)" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/ByXuk9QqQkk/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m004",
+    "slug": "interstellar",
+    "title": "Interstellar",
+    "releaseDate": "2014-11-07",
+    "genres": ["Sci-Fi", "Adventure", "Drama"],
+    "rating": 8.7,
+    "language": "English",
+    "countries": ["United States", "United Kingdom"],
+    "runtime": 169,
+    "director": "Christopher Nolan",
+    "poster": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    "backdrop": "https://i.ytimg.com/vi/zSWdZVtXT7E/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/zSWdZVtXT7E",
+    "synopsis": "When Earth becomes uninhabitable in the future, a team of explorers travels through a wormhole in space in an attempt to ensure humanity's survival beyond our galaxy.",
+    "cast": [
+      { "name": "Matthew McConaughey", "character": "Joseph Cooper" },
+      { "name": "Anne Hathaway", "character": "Amelia Brand" },
+      { "name": "Jessica Chastain", "character": "Murphy Cooper" },
+      { "name": "Michael Caine", "character": "Professor Brand" },
+      { "name": "Matt Damon", "character": "Dr. Mann" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/zSWdZVtXT7E/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": true
+  },
+  {
+    "id": "m005",
+    "slug": "lord-of-the-rings",
+    "aliases": ["fellowship-of-the-ring"],
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "releaseDate": "2001-12-19",
+    "genres": ["Adventure", "Fantasy", "Drama"],
+    "rating": 8.9,
+    "language": "English",
+    "countries": ["New Zealand", "United States"],
+    "runtime": 178,
+    "director": "Peter Jackson",
+    "poster": "https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+    "backdrop": "https://i.ytimg.com/vi/V75dMMIW2B4/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/V75dMMIW2B4",
+    "synopsis": "A meek Hobbit from the Shire and eight companions set out on a perilous journey to destroy the powerful One Ring and save Middle-earth from the Dark Lord Sauron.",
+    "cast": [
+      { "name": "Elijah Wood", "character": "Frodo Baggins" },
+      { "name": "Ian McKellen", "character": "Gandalf" },
+      { "name": "Viggo Mortensen", "character": "Aragorn" },
+      { "name": "Sean Astin", "character": "Samwise Gamgee" },
+      { "name": "Orlando Bloom", "character": "Legolas" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/V75dMMIW2B4/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m006",
+    "slug": "the-avengers",
+    "title": "The Avengers",
+    "releaseDate": "2012-05-04",
+    "genres": ["Action", "Adventure", "Sci-Fi"],
+    "rating": 8.0,
+    "language": "English",
+    "countries": ["United States"],
+    "runtime": 143,
+    "director": "Joss Whedon",
+    "poster": "https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
+    "backdrop": "https://i.ytimg.com/vi/eOrNdBpGMv8/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/eOrNdBpGMv8",
+    "synopsis": "Earth's mightiest heroes must come together and learn to fight as a team to stop the mischievous Loki and his alien army from enslaving humanity.",
+    "cast": [
+      { "name": "Robert Downey Jr.", "character": "Tony Stark / Iron Man" },
+      { "name": "Chris Evans", "character": "Steve Rogers / Captain America" },
+      { "name": "Scarlett Johansson", "character": "Natasha Romanoff / Black Widow" },
+      { "name": "Mark Ruffalo", "character": "Bruce Banner / Hulk" },
+      { "name": "Chris Hemsworth", "character": "Thor" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/eOrNdBpGMv8/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m007",
+    "slug": "jurassic-park",
+    "title": "Jurassic Park",
+    "releaseDate": "1993-06-11",
+    "genres": ["Adventure", "Sci-Fi", "Thriller"],
+    "rating": 8.2,
+    "language": "English",
+    "countries": ["United States"],
+    "runtime": 127,
+    "director": "Steven Spielberg",
+    "poster": "https://image.tmdb.org/t/p/w500/b1xCNnyrPebIc7EWNZIa6jhb1Ww.jpg",
+    "backdrop": "https://i.ytimg.com/vi/QWBKEmWWL38/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/QWBKEmWWL38",
+    "synopsis": "A pragmatic paleontologist touring an almost complete theme park on an island in Central America is tasked with protecting a couple of kids after a power failure causes the park's cloned dinosaurs to run loose.",
+    "cast": [
+      { "name": "Sam Neill", "character": "Dr. Alan Grant" },
+      { "name": "Laura Dern", "character": "Dr. Ellie Sattler" },
+      { "name": "Jeff Goldblum", "character": "Dr. Ian Malcolm" },
+      { "name": "Richard Attenborough", "character": "John Hammond" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/QWBKEmWWL38/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/b1xCNnyrPebIc7EWNZIa6jhb1Ww.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m008",
+    "slug": "the-truman-show",
+    "title": "The Truman Show",
+    "releaseDate": "1998-06-05",
+    "genres": ["Comedy", "Drama", "Sci-Fi"],
+    "rating": 8.2,
+    "language": "English",
+    "countries": ["United States"],
+    "runtime": 103,
+    "director": "Peter Weir",
+    "poster": "https://image.tmdb.org/t/p/w500/vuza0WqY239yBXOadKlGwJsZJFE.jpg",
+    "backdrop": "https://i.ytimg.com/vi/dlnmQbPGuls/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/dlnmQbPGuls",
+    "synopsis": "An insurance salesman discovers his entire life is actually a massive reality television show broadcast live to the world, prompting him to search for the truth beyond his artificial hometown.",
+    "cast": [
+      { "name": "Jim Carrey", "character": "Truman Burbank" },
+      { "name": "Ed Harris", "character": "Christof" },
+      { "name": "Laura Linney", "character": "Meryl Burbank" },
+      { "name": "Natascha McElhone", "character": "Sylvia" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/dlnmQbPGuls/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/vuza0WqY239yBXOadKlGwJsZJFE.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m009",
+    "slug": "spider-man-spider-verse",
+    "title": "Spider-Man: Into the Spider-Verse",
+    "releaseDate": "2018-12-14",
+    "genres": ["Animation", "Action", "Adventure"],
+    "rating": 8.4,
+    "language": "English",
+    "countries": ["United States"],
+    "runtime": 117,
+    "director": "Bob Persichetti, Peter Ramsey, Rodney Rothman",
+    "poster": "https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
+    "backdrop": "https://i.ytimg.com/vi/g4Hbz2jLxvQ/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/g4Hbz2jLxvQ",
+    "synopsis": "Teen Miles Morales becomes the Spider-Man of his universe and must join forces with five spider-powered individuals from other dimensions to stop a threat for all realities.",
+    "cast": [
+      { "name": "Shameik Moore", "character": "Miles Morales (voice)" },
+      { "name": "Jake Johnson", "character": "Peter B. Parker (voice)" },
+      { "name": "Hailee Steinfeld", "character": "Gwen Stacy (voice)" },
+      { "name": "Mahershala Ali", "character": "Aaron Davis (voice)" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/g4Hbz2jLxvQ/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m010",
+    "slug": "harry-potter-philosophers-stone",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "releaseDate": "2001-11-16",
+    "genres": ["Adventure", "Fantasy", "Drama"],
+    "rating": 7.7,
+    "language": "English",
+    "countries": ["United Kingdom", "United States"],
+    "runtime": 152,
+    "director": "Chris Columbus",
+    "poster": "https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
+    "backdrop": "https://i.ytimg.com/vi/VyHV0BRtdxo/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/VyHV0BRtdxo",
+    "synopsis": "An orphaned boy enrolls in a school of wizardry, where he learns the truth about himself, his family, and the terrible evil that haunts the magical world.",
+    "cast": [
+      { "name": "Daniel Radcliffe", "character": "Harry Potter" },
+      { "name": "Rupert Grint", "character": "Ron Weasley" },
+      { "name": "Emma Watson", "character": "Hermione Granger" },
+      { "name": "Richard Harris", "character": "Albus Dumbledore" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/VyHV0BRtdxo/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m011",
+    "slug": "sherlock-holmes",
+    "title": "Sherlock Holmes",
+    "releaseDate": "2009-12-25",
+    "genres": ["Action", "Adventure", "Mystery", "Thriller"],
+    "rating": 7.6,
+    "language": "English",
+    "countries": ["United States", "United Kingdom"],
+    "runtime": 128,
+    "director": "Guy Ritchie",
+    "poster": "assets/images/posters/sherlock-holmes-poster.jpg",
+    "backdrop": "https://i.ytimg.com/vi/J7nJksXDBWc/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/J7nJksXDBWc",
+    "synopsis": "Detective Sherlock Holmes and his stalwart partner Dr. Watson engage in a battle of wits and brawn with a nemesis whose plot threatens all of England.",
+    "cast": [
+      { "name": "Robert Downey Jr.", "character": "Sherlock Holmes" },
+      { "name": "Jude Law", "character": "Dr. John Watson" },
+      { "name": "Rachel McAdams", "character": "Irene Adler" },
+      { "name": "Mark Strong", "character": "Lord Henry Blackwood" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/J7nJksXDBWc/maxresdefault.jpg",
+      "assets/images/posters/sherlock-holmes-poster.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m012",
+    "slug": "train-to-busan",
+    "title": "Train to Busan",
+    "releaseDate": "2016-07-20",
+    "genres": ["Action", "Horror", "Thriller", "Drama"],
+    "rating": 7.6,
+    "language": "Korean",
+    "countries": ["South Korea"],
+    "runtime": 118,
+    "director": "Yeon Sang-ho",
+    "poster": "https://image.tmdb.org/t/p/w500/vNVFt6dtcqnI7hqa6LFBUibuFiw.jpg",
+    "backdrop": "https://i.ytimg.com/vi/1ovgxN2VWNc/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/1ovgxN2VWNc",
+    "synopsis": "While a zombie virus breaks out in South Korea, passengers struggle to survive on a high-speed train traveling from Seoul to Busan.",
+    "cast": [
+      { "name": "Gong Yoo", "character": "Seok-woo" },
+      { "name": "Jung Yu-mi", "character": "Seong-kyeong" },
+      { "name": "Ma Dong-seok", "character": "Sang-hwa" },
+      { "name": "Kim Su-an", "character": "Su-an" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/1ovgxN2VWNc/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/vNVFt6dtcqnI7hqa6LFBUibuFiw.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m013",
+    "slug": "parasite",
+    "title": "Parasite",
+    "releaseDate": "2019-05-30",
+    "genres": ["Thriller", "Drama", "Comedy"],
+    "rating": 8.5,
+    "language": "Korean",
+    "countries": ["South Korea"],
+    "runtime": 132,
+    "director": "Bong Joon-ho",
+    "poster": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    "backdrop": "https://i.ytimg.com/vi/5xH0HfJHsaY/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/5xH0HfJHsaY",
+    "synopsis": "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+    "cast": [
+      { "name": "Song Kang-ho", "character": "Kim Ki-taek" },
+      { "name": "Lee Sun-kyun", "character": "Park Dong-ik" },
+      { "name": "Cho Yeo-jeong", "character": "Choi Yeon-gyo" },
+      { "name": "Choi Woo-shik", "character": "Kim Ki-woo" },
+      { "name": "Park So-dam", "character": "Kim Ki-jung" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/5xH0HfJHsaY/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": true
+  },
+  {
+    "id": "m014",
+    "slug": "your-name",
+    "title": "Your Name",
+    "releaseDate": "2016-08-26",
+    "genres": ["Animation", "Drama", "Romance", "Fantasy"],
+    "rating": 8.4,
+    "language": "Japanese",
+    "countries": ["Japan"],
+    "runtime": 106,
+    "director": "Makoto Shinkai",
+    "poster": "https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg",
+    "backdrop": "https://i.ytimg.com/vi/xU47nhruN-Q/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/xU47nhruN-Q",
+    "synopsis": "Two teenagers share a profound, magical connection upon discovering they are swapping bodies. When they decide to meet, distance and time stand between them.",
+    "cast": [
+      { "name": "Ryunosuke Kamiki", "character": "Taki Tachibana (voice)" },
+      { "name": "Mone Kamishiraishi", "character": "Mitsuha Miyamizu (voice)" },
+      { "name": "Ryo Narita", "character": "Katsuhiko Teshigawara (voice)" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/xU47nhruN-Q/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m015",
+    "slug": "amelie",
+    "title": "Amélie",
+    "releaseDate": "2001-04-25",
+    "genres": ["Comedy", "Romance", "Drama"],
+    "rating": 8.3,
+    "language": "French",
+    "countries": ["France"],
+    "runtime": 122,
+    "director": "Jean-Pierre Jeunet",
+    "poster": "https://image.tmdb.org/t/p/w500/oTKduWL2tpIKEmkAqF4mFEAWAsv.jpg",
+    "backdrop": "https://i.ytimg.com/vi/HUECWi5pX7o/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/HUECWi5pX7o",
+    "synopsis": "Despite being caught in her imaginative world, young waitress Amélie decides to help people find happiness around her, while quietly pursuing love of her own.",
+    "cast": [
+      { "name": "Audrey Tautou", "character": "Amélie Poulain" },
+      { "name": "Mathieu Kassovitz", "character": "Nino Quincampoix" },
+      { "name": "Rufus", "character": "Raphaël Poulain" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/HUECWi5pX7o/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/oTKduWL2tpIKEmkAqF4mFEAWAsv.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m016",
+    "slug": "the-intouchables",
+    "title": "The Intouchables",
+    "releaseDate": "2011-11-02",
+    "genres": ["Comedy", "Drama"],
+    "rating": 8.5,
+    "language": "French",
+    "countries": ["France"],
+    "runtime": 112,
+    "director": "Olivier Nakache, Éric Toledano",
+    "poster": "https://image.tmdb.org/t/p/w500/1QU7HKgsQbGpzsJbJK4pAVQV9F5.jpg",
+    "backdrop": "https://i.ytimg.com/vi/34WIbmXkewU/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/34WIbmXkewU",
+    "synopsis": "After he becomes a quadriplegic from a paragliding accident, an aristocrat hires a young man from the projects to be his caregiver, sparking an unlikely and life-changing friendship.",
+    "cast": [
+      { "name": "François Cluzet", "character": "Philippe" },
+      { "name": "Omar Sy", "character": "Driss" },
+      { "name": "Anne Le Ny", "character": "Yvonne" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/34WIbmXkewU/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/1QU7HKgsQbGpzsJbJK4pAVQV9F5.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m017",
+    "slug": "3-idiots",
+    "title": "3 Idiots",
+    "releaseDate": "2009-12-25",
+    "genres": ["Comedy", "Drama"],
+    "rating": 8.4,
+    "language": "Hindi",
+    "countries": ["India"],
+    "runtime": 171,
+    "director": "Rajkumar Hirani",
+    "poster": "assets/images/posters/3-idiots-poster.jpg",
+    "backdrop": "assets/images/backdrops/3-idiots-backdrop.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/xvszmNXdM4w",
+    "synopsis": "Ten years after graduating from an elite Indian engineering college, Farhan and Raju set out on a road trip to find their long-lost friend Rancho. Flashbacks recall how his unconventional approach to learning and friendship challenged a rigid academic system and inspired them to chase their true passions.",
+    "cast": [
+      { "name": "Aamir Khan", "character": "Ranchhoddas 'Rancho' Shamaldas Chanchad" },
+      { "name": "R. Madhavan", "character": "Farhan Qureshi" },
+      { "name": "Sharman Joshi", "character": "Raju Rastogi" },
+      { "name": "Kareena Kapoor", "character": "Pia Sahastrabuddhe" },
+      { "name": "Boman Irani", "character": "Dr. Viru 'Virus' Sahastrabuddhe" },
+      { "name": "Omi Vaidya", "character": "Chatur 'Silencer' Ramalingam" }
+    ],
+    "gallery": [
+      "assets/images/backdrops/3-idiots-backdrop.jpg",
+      "assets/images/posters/3-idiots-poster.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": true
+  },
+  {
+    "id": "m018",
+    "slug": "difret",
+    "title": "Difret",
+    "releaseDate": "2014-01-18",
+    "genres": ["Drama"],
+    "rating": 6.9,
+    "language": "Amharic",
+    "countries": ["Ethiopia"],
+    "runtime": 99,
+    "director": "Zeresenay Berhane Mehari",
+    "poster": "assets/images/posters/difret-poster.jpg",
+    "backdrop": "assets/images/backdrops/difret-backdrop.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/-4cXmiUVOy8",
+    "synopsis": "Based on a true story in 1996 Ethiopia, fourteen-year-old Hirut is abducted on her way home from school under a rural marriage custom and shoots her captor while escaping. When she faces murder charges, pioneering lawyer Meaza Ashenafi steps forward to defend her in a landmark clash between human rights and tradition.",
+    "cast": [
+      { "name": "Meron Getnet", "character": "Meaza Ashenafi" },
+      { "name": "Tizita Hagere", "character": "Hirut Assefa" },
+      { "name": "Rahel Teshome", "character": "Supporting role (verify character)" }
+    ],
+    "gallery": [
+      "assets/images/backdrops/difret-backdrop.jpg",
+      "assets/images/posters/difret-poster.jpg"
+    ],
+    "isTrending": false,
+    "isFeatured": true
+  },
+  {
+    "id": "m019",
+    "slug": "the-matrix",
+    "title": "The Matrix",
+    "releaseDate": "1999-03-31",
+    "genres": ["Action", "Sci-Fi"],
+    "rating": 8.7,
+    "language": "English",
+    "countries": ["United States", "Australia"],
+    "runtime": 136,
+    "director": "The Wachowskis",
+    "poster": "assets/images/posters/the-matrix-poster.jpg",
+    "backdrop": "assets/images/backdrops/the-matrix-backdrop.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/nUEQNVV3Gfs",
+    "synopsis": "Computer programmer Thomas Anderson, known online as hacker Neo, is contacted by rebels Morpheus and Trinity and learns that humanity's everyday world is a simulated reality built by sentient machines. Joining the underground resistance, Neo confronts the rules of the simulation to help free humankind.",
+    "cast": [
+      { "name": "Keanu Reeves", "character": "Neo / Thomas A. Anderson" },
+      { "name": "Laurence Fishburne", "character": "Morpheus" },
+      { "name": "Carrie-Anne Moss", "character": "Trinity" },
+      { "name": "Hugo Weaving", "character": "Agent Smith" },
+      { "name": "Joe Pantoliano", "character": "Cypher" },
+      { "name": "Gloria Foster", "character": "The Oracle" }
+    ],
+    "gallery": [
+      "assets/images/backdrops/the-matrix-backdrop.jpg",
+      "assets/images/posters/the-matrix-poster.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": true
+  },
+  {
+    "id": "m020",
+    "slug": "grand-budapest-hotel",
+    "aliases": ["the-grand-budapest-hotel"],
+    "title": "The Grand Budapest Hotel",
+    "releaseDate": "2014-03-07",
+    "genres": ["Comedy", "Drama", "Adventure"],
+    "rating": 8.1,
+    "language": "English",
+    "countries": ["Germany", "United States"],
+    "runtime": 100,
+    "director": "Wes Anderson",
+    "poster": "assets/images/posters/the-grand-budapest-hotel-poster.jpg",
+    "backdrop": "assets/images/backdrops/the-grand-budapest-hotel-backdrop.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/1Fg5iWmQjwk",
+    "synopsis": "Between the world wars in the fictional European Republic of Zubrowka, legendary concierge Monsieur Gustave H. and his loyal lobby boy Zero Moustafa are drawn into a fast-paced caper after a wealthy guest bequeaths Gustave a priceless Renaissance painting. Framed for murder, the pair race to prove his innocence while a dark political tide closes in.",
+    "cast": [
+      { "name": "Ralph Fiennes", "character": "Monsieur Gustave H." },
+      { "name": "Tony Revolori", "character": "Young Zero Moustafa" },
+      { "name": "F. Murray Abraham", "character": "Elderly Zero Moustafa" },
+      { "name": "Saoirse Ronan", "character": "Agatha" },
+      { "name": "Adrien Brody", "character": "Dmitri Desgoffe-und-Taxis" },
+      { "name": "Willem Dafoe", "character": "J.G. Jopling" }
+    ],
+    "gallery": [
+      "assets/images/backdrops/the-grand-budapest-hotel-backdrop.jpg",
+      "assets/images/posters/the-grand-budapest-hotel-poster.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": false
+  },
+  {
+    "id": "m021",
+    "slug": "shawshank-redemption",
+    "aliases": ["the-shawshank-redemption"],
+    "title": "The Shawshank Redemption",
+    "releaseDate": "1994-09-23",
+    "genres": ["Drama"],
+    "rating": 9.3,
+    "language": "English",
+    "countries": ["United States"],
+    "runtime": 142,
+    "director": "Frank Darabont",
+    "poster": "https://image.tmdb.org/t/p/w500/5KCVkau1HEl7ZzfPsKAPM0sMiKc.jpg",
+    "backdrop": "https://i.ytimg.com/vi/PLl99DlL6b4/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/PLl99DlL6b4",
+    "synopsis": "Over the course of several years, two convicts form a friendship inside Shawshank prison, seeking consolation and eventual redemption through acts of common decency.",
+    "cast": [
+      { "name": "Tim Robbins", "character": "Andy Dufresne" },
+      { "name": "Morgan Freeman", "character": "Ellis Boyd 'Red' Redding" },
+      { "name": "Bob Gunton", "character": "Warden Norton" },
+      { "name": "William Sadler", "character": "Heywood" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/PLl99DlL6b4/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/5KCVkau1HEl7ZzfPsKAPM0sMiKc.jpg"
+    ],
+    "isTrending": false,
+    "isFeatured": false
+  },
+  {
+    "id": "m022",
+    "slug": "the-godfather",
+    "title": "The Godfather",
+    "releaseDate": "1972-03-24",
+    "genres": ["Crime", "Drama"],
+    "rating": 9.2,
+    "language": "English",
+    "countries": ["United States"],
+    "runtime": 175,
+    "director": "Francis Ford Coppola",
+    "poster": "assets/images/posters/the-godfather-poster.jpg",
+    "backdrop": "https://i.ytimg.com/vi/UaVTIH8mujA/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/UaVTIH8mujA",
+    "synopsis": "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant youngest son, plunging him into a world of loyalty and betrayal.",
+    "cast": [
+      { "name": "Marlon Brando", "character": "Vito Corleone" },
+      { "name": "Al Pacino", "character": "Michael Corleone" },
+      { "name": "James Caan", "character": "Sonny Corleone" },
+      { "name": "Robert Duvall", "character": "Tom Hagen" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/UaVTIH8mujA/maxresdefault.jpg",
+      "assets/images/posters/the-godfather-poster.jpg"
+    ],
+    "isTrending": false,
+    "isFeatured": false
+  },
+  {
+    "id": "m023",
+    "slug": "return-of-the-king",
+    "aliases": ["the-lord-of-the-rings-the-return-of-the-king"],
+    "title": "The Lord of the Rings: The Return of the King",
+    "releaseDate": "2003-12-17",
+    "genres": ["Adventure", "Fantasy", "Drama"],
+    "rating": 9.0,
+    "language": "English",
+    "countries": ["New Zealand", "United States"],
+    "runtime": 201,
+    "director": "Peter Jackson",
+    "poster": "https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
+    "backdrop": "https://i.ytimg.com/vi/r5X-hFf6Bwo/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/r5X-hFf6Bwo",
+    "synopsis": "Gandalf and Aragorn lead the World of Men against Sauron's army to draw his gaze from Frodo and Sam as they approach Mount Doom with the One Ring.",
+    "cast": [
+      { "name": "Elijah Wood", "character": "Frodo Baggins" },
+      { "name": "Viggo Mortensen", "character": "Aragorn" },
+      { "name": "Ian McKellen", "character": "Gandalf" },
+      { "name": "Sean Astin", "character": "Samwise Gamgee" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/r5X-hFf6Bwo/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg"
+    ],
+    "isTrending": false,
+    "isFeatured": false
+  },
+  {
+    "id": "m024",
+    "slug": "oppenheimer",
+    "title": "Oppenheimer",
+    "releaseDate": "2023-07-21",
+    "genres": ["Drama", "Thriller"],
+    "rating": 8.3,
+    "language": "English",
+    "countries": ["United States", "United Kingdom"],
+    "runtime": 180,
+    "director": "Christopher Nolan",
+    "poster": "https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg",
+    "backdrop": "https://i.ytimg.com/vi/uYPbbksJxIg/maxresdefault.jpg",
+    "trailerUrl": "https://www.youtube-nocookie.com/embed/uYPbbksJxIg",
+    "synopsis": "The story of American scientist J. Robert Oppenheimer and his pivotal role in leading the Manhattan Project to develop the atomic bomb during World War II.",
+    "cast": [
+      { "name": "Cillian Murphy", "character": "J. Robert Oppenheimer" },
+      { "name": "Emily Blunt", "character": "Kitty Oppenheimer" },
+      { "name": "Matt Damon", "character": "Leslie Groves" },
+      { "name": "Robert Downey Jr.", "character": "Lewis Strauss" }
+    ],
+    "gallery": [
+      "https://i.ytimg.com/vi/uYPbbksJxIg/maxresdefault.jpg",
+      "https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg"
+    ],
+    "isTrending": true,
+    "isFeatured": true
+  }
+]
