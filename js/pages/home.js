@@ -38,8 +38,9 @@ function renderFeatured(movie) {
     if (metaEl) {
         metaEl.replaceChildren();
         const year = deriveYear(movie.releaseDate);
-        const rating = Number.isFinite(Number(movie.rating)) ? `⭐ ${Number(movie.rating).toFixed(1)}/10` : "";
-        const genres = Array.isArray(movie.genres) ? movie.genres.slice(0, 2).join(" / ") : "";
+const rating = Number.isFinite(Number(movie.rating))
+    ? `Rating: ${Number(movie.rating).toFixed(1)}/10`
+    : "";        const genres = Array.isArray(movie.genres) ? movie.genres.slice(0, 2).join(" / ") : "";
         [year, rating, genres].filter(Boolean).forEach((text) => {
             const span = document.createElement("span");
             span.textContent = text;

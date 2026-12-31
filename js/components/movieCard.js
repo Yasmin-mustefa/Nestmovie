@@ -1,3 +1,4 @@
+
 import { resolveAssetUrl } from "../services/movieService.js";
 
 export const POSTER_FALLBACK_DATA_URI =
@@ -33,6 +34,7 @@ function deriveYear(releaseDate) {
 export function getMovieDetailsHref(movieId) {
     const inPagesDir = /\/pages\/[^/]*$/.test(window.location.pathname);
     const prefix = inPagesDir ? "" : "pages/";
+
     return `${prefix}movie.html?id=${encodeURIComponent(String(movieId || ""))}`;
 }
 
@@ -45,9 +47,16 @@ export function createMovieCard(movie, options = {}) {
     const id = String(movie?.id || "");
     const titleText = String(movie?.title || "Untitled movie");
     const year = deriveYear(movie?.releaseDate);
-    const genres = Array.isArray(movie?.genres) ? movie.genres.slice(0, 3).join(" / ") : "";
+
+    const genres = Array.isArray(movie?.genres)
+        ? movie.genres.slice(0, 3).join(" / ")
+        : "";
+
     const ratingNum = Number(movie?.rating);
-    const ratingLabel = Number.isFinite(ratingNum) ? `⭐ ${ratingNum.toFixed(1)}/10` : "Rating N/A";
+    const ratingLabel = Number.isFinite(ratingNum)
+        ? `Rating: ${ratingNum.toFixed(1)}/10`
+        : "Rating unavailable";
+
     const href = getMovieDetailsHref(id);
 
     const article = document.createElement("article");
@@ -61,14 +70,17 @@ export function createMovieCard(movie, options = {}) {
 
     const img = document.createElement("img");
     const resolvedPoster = resolveAssetUrl(movie?.poster);
+
     img.src = resolvedPoster || POSTER_FALLBACK_DATA_URI;
     img.alt = `${titleText} movie poster`;
     img.loading = "lazy";
+
     img.addEventListener("error", () => {
         if (img.src !== POSTER_FALLBACK_DATA_URI) {
             img.src = POSTER_FALLBACK_DATA_URI;
         }
     });
+
     posterLink.append(img);
 
     const content = document.createElement("div");
@@ -76,12 +88,13 @@ export function createMovieCard(movie, options = {}) {
 
     const heading = document.createElement("h3");
     const titleLink = document.createElement("a");
+
     titleLink.href = href;
     titleLink.textContent = titleText;
     heading.append(titleLink);
 
     const meta = document.createElement("p");
-    meta.textContent = [year, genres].filter(Boolean).join(" · ");
+    meta.textContent = [year, genres].filter(Boolean).join(" | ");
 
     const rating = document.createElement("span");
     rating.textContent = ratingLabel;
@@ -95,16 +108,22 @@ export function createMovieCard(movie, options = {}) {
 
     if (showWatchlistButton) {
         const wlBtn = document.createElement("button");
+
         wlBtn.type = "button";
         wlBtn.className = "movie-card__watchlist-btn";
-        wlBtn.dataset.action = inWatchlist ? "remove-watchlist" : "add-watchlist";
+        wlBtn.dataset.action = inWatchlist
+            ? "remove-watchlist"
+            : "add-watchlist";
+
         wlBtn.dataset.movieId = id;
         wlBtn.setAttribute("aria-pressed", String(inWatchlist));
-        wlBtn.textContent = inWatchlist ? "♥ Saved" : "♡ Watchlist";
+        wlBtn.textContent = inWatchlist ? "Saved" : "Add to Watchlist";
+
         content.append(wlBtn);
     }
 
     article.append(posterLink, content);
+
     return article;
 }
 
